@@ -162,9 +162,9 @@ export const siteCopy = {
   // Services, one route per moment. `happens`, `byMoment` and `engagementsByMoment` are written only from
   // the moment's own line and the discipline lines: no new claims, no numbers.
   services: {
-    metaTitle: "Brand Strategy, Identity, and Digital Design Services",
+    metaTitle: "Branding Agency Services: Strategy, Identity, Web",
     metaDescription:
-      "Brand strategy, naming, identity, packaging, websites and motion from Atla, for companies launching, raising, growing or starting over.",
+      "Brand strategy, naming, identity, packaging and websites for SaaS, startups, hospitality and CPG brands. See the work and start a project.",
     title: "Services",
     pickerTitle: "Where are you?",
     allMoments: "Any moment",

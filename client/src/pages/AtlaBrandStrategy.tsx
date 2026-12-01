@@ -1,6 +1,7 @@
 import { ORGANIZATION_NAME, SITE_ORIGIN } from "@shared/siteSeo";
 import {
   AtlaLongformLayout,
+  LongformAction,
   LongformFaqItem,
   LongformCta,
   LongformHero,
@@ -84,6 +85,7 @@ export default function AtlaBrandStrategy() {
           "Brand strategy is the set of decisions that shape how a company is understood in its market. It is the layer under the logo, the palette and the tagline.",
           "With a strong strategy, design decisions get faster and easier to defend. Without one, every review turns into a debate about taste.",
         ]}
+        cta={<LongformAction href="/brief">Start a project</LongformAction>}
       />
 
       <LongformSection title="What brand strategy is">

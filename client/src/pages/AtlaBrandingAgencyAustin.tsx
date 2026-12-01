@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Link } from "wouter";
 import {
   AtlaLongformLayout,
+  LongformAction,
   LongformCta,
   LongformHero,
   LongformParagraph,
@@ -104,7 +105,11 @@ export default function AtlaBrandingAgencyAustin() {
       description="A branding studio working from Austin. Brand strategy and identity for companies in the US and abroad. See work for Anything AI and Angeles Wellness."
       structuredData={buildServiceSchema(SERVICE_PAGE)}
     >
-      <LongformHero h1={COPY.hero.h1} paragraphs={[COPY.hero.lead]} />
+      <LongformHero
+        h1={COPY.hero.h1}
+        paragraphs={[COPY.hero.lead]}
+        cta={<LongformAction href="/brief">Start a project</LongformAction>}
+      />
 
       <LongformSection title={COPY.why.title}>
         <div className="austin-reasons">

@@ -16,8 +16,22 @@ export const SITE_CITIES = [
 ] as const;
 
 /**
+ * Industry landings, between Atla and Socials. SaaS first (Carolina, 2026-11-30).
+ * /audit uses the slim footer, so this column is absent there.
+ */
+const FOOTER_INDUSTRIES = [
+  { href: "/saas-branding", label: "SaaS branding" },
+  { href: "/startup-branding", label: "Startup branding" },
+  { href: "/saas-rebranding", label: "SaaS rebranding" },
+  { href: "/branding-agency-austin", label: "Austin branding agency" },
+  { href: "/hospitality-branding", label: "Hospitality branding" },
+  { href: "/wellness-branding", label: "Wellness branding" },
+  { href: "/cpg-branding", label: "CPG branding" },
+] as const;
+
+/**
  * JP's Figma footer (file U5QZmCKgSrT1W21pYYwTRe, frame 4546:2280) on the site's paper instead of
- * yellow (JP, 2026-11-06: "Mismo Figma, en papel"): three columns (Atla, Socials, Studios), one
+ * yellow (JP, 2026-11-06: "Mismo Figma, en papel"): Atla, Industries, Socials and Global Team, one
  * paragraph, the Atlas symbol at the right, then a rule and the bottom line with Back to top, the
  * legal links and the rights. No clocks beside the cities: no numbers on the site.
  */
@@ -41,6 +55,18 @@ export function SiteFooter({ slim = false }: { slim?: boolean } = {}) {
             <h2 className="site-footer__head">{footer.pagesLabel}</h2>
             <ul className="site-footer__list">
               {footer.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="site-footer__link">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Industries" className="site-footer__column">
+            <h2 className="site-footer__head">Industries</h2>
+            <ul className="site-footer__list">
+              {FOOTER_INDUSTRIES.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="site-footer__link">
                     {link.label}
