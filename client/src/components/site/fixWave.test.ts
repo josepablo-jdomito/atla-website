@@ -15,7 +15,7 @@ import Services from "@/pages/Services";
 import Ventures from "@/pages/Ventures";
 import { SiteHeader } from "./SiteHeader";
 import { WorkExplore } from "./WorkExplore";
-import { AUTO_PASSES, EAGER_MAX_DESKTOP, EAGER_MAX_PHONE, Tile, WorkWall, firstViewportKeys } from "./WorkWall";
+import { AUTO_PASSES, EAGER_MAX_DESKTOP, EAGER_MAX_PHONE, Tile, WorkWall, firstViewportKeys, mobileColumnLeadKeys, mobileLcpKey } from "./WorkWall";
 import { trapTab } from "./focusTrap";
 
 vi.mock("@/lib/ga", () => ({ trackBarSearch: vi.fn(), ga4Event: vi.fn() }));
@@ -276,15 +276,27 @@ describe("Wall tiles", () => {
     return createElement(QueryClientProvider, { client }, createElement(Router, routerProps, createElement(WorkWall)));
   }
 
-  it("server HTML has no fade gate; only the first viewport loads eagerly and one tile asks for high priority", () => {
+  it("server HTML has no fade gate; on a phone the first two cards of each column load eagerly at high priority", () => {
     stubMedia();
     const html = renderToString(wall(projects(30), true));
     expect(html).not.toContain("data-fade");
-    // jsdom is 1024 x 768: four columns, about five 3:2 tiles each start in view, capped at eight on a desktop.
-    // The server (and the first client render, for hydration) lays out the phone wall: 2 columns, 4 eager.
+    // The server (and the first client render, for hydration) lays out the phone wall: 2 columns.
+    // The first two cards of each column are eager and high priority. This fixture has no Sexto Abismo.
     expect(html.match(/loading="eager"/g)).toHaveLength(EAGER_MAX_PHONE);
-    expect(html.match(/fetchpriority="high"/g)).toHaveLength(1);
+    expect(html.match(/fetchpriority="high"/g)).toHaveLength(EAGER_MAX_PHONE);
     expect(html.match(/loading="lazy"/g)!.length).toBe(72 - EAGER_MAX_PHONE);
+  });
+
+  it("the phone lead is the first two cards of each column, and Sexto Abismo is the mobile LCP image", () => {
+    expect([...mobileColumnLeadKeys([[{ key: "a" }, { key: "b" }, { key: "c" }], [{ key: "d" }, { key: "e" }]])]).toEqual(["a", "b", "d", "e"]);
+    expect(mobileLcpKey([
+      [
+        { key: "a", title: "Anything AI", kind: "image" },
+        { key: "b", title: "Pax & Beneficia", kind: "image" },
+        { key: "c", title: "Sexto Abismo", kind: "image" },
+      ],
+      [{ key: "d", title: "Rústico", kind: "image" }],
+    ])).toBe("c");
   });
 
   it("the first viewport is measured from the columns: a phone takes four at most, a short desktop fewer than the cap", () => {

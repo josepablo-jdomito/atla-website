@@ -1,5 +1,6 @@
 import {
   AtlaLongformLayout,
+  LongformAction,
   LongformCta,
   LongformHero,
   LongformParagraph,
@@ -63,6 +64,7 @@ export default function AtlaSaasRebranding() {
         paragraphs={[
           "Atla rebuilds brand strategy and identity for SaaS companies whose product, name or category has moved on. We build one system across the product, the website, sales and investor materials, so buyers and investors meet the company you are now.",
         ]}
+        cta={<LongformAction href="/brief">Start a project</LongformAction>}
       />
 
       <LongformSection title="Why SaaS teams hire Atla">

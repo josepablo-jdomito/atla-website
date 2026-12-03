@@ -209,6 +209,9 @@ export default function Services() {
       <div className="site-page-body services">
         <header className="page-intro services-intro">
           <h1 className="page-intro__title">{copy.title}</h1>
+          <div className="longform-actions">
+            <a className="site-action" href="/brief">Start a project</a>
+          </div>
         </header>
 
         <section className="services-picker" aria-labelledby="services-picker-title">

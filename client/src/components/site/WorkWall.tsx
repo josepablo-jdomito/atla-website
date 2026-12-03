@@ -29,11 +29,37 @@ const WIDTHS = [320, 480, 640, 800, 1000, 1280];
 const SIZES = "(min-width: 2000px) 12vw, (min-width: 1440px) 17vw, (min-width: 1200px) 20vw, (min-width: 768px) 33vw, 50vw";
 /**
  * Only the tiles of the first viewport load eagerly (perf-network 2: 88 image requests starved the entry
- * script). At most 8 on a desktop and 4 on the phone; one of them, the first, asks for high priority.
- * Everything else is lazy. The prerender has no window and measures a 375 x 812 phone.
+ * script). At most 8 on a desktop, and only the first of those asks for high priority.
+ * On a phone, the first two cards of each column load eagerly at high priority. The Sexto Abismo
+ * cover is the mobile LCP and sits third in the first column, so it does too. Everything else is lazy.
+ * The prerender has no window and measures a 375 x 812 phone.
  */
 export const EAGER_MAX_DESKTOP = 8;
 export const EAGER_MAX_PHONE = 4;
+/** First cards of each phone column that load immediately. */
+export const MOBILE_COLUMN_LEAD = 2;
+
+export function mobileColumnLeadKeys<T extends { key: string }>(placed: T[][]): Set<string> {
+  const keys = new Set<string>();
+  for (const column of placed) {
+    for (const tile of column.slice(0, MOBILE_COLUMN_LEAD)) keys.add(tile.key);
+  }
+  return keys;
+}
+
+/**
+ * The mobile LCP image is the Sexto Abismo cover. Column placement puts it third in the first
+ * column, past the two-card lead, so the lead rule alone would leave it without fetchpriority.
+ */
+export function mobileLcpKey<T extends { key: string; title: string; kind: string }>(placed: T[][]): string | null {
+  for (const column of placed) {
+    for (const tile of column) {
+      if (tile.kind === "image" && tile.title === "Sexto Abismo") return tile.key;
+    }
+  }
+  return null;
+}
+
 const HEADER_HEIGHT = 64;
 const PRERENDER_VIEWPORT = { width: 375, height: 812 };
 
@@ -350,8 +376,19 @@ export function WorkWall() {
     return all;
   }, [sequence, shown, urlQuery]);
   const placed = useMemo(() => placeInColumns(tiles, columns), [tiles, columns]);
-  const eagerKeys = useMemo(() => firstViewportKeys(placed, tiles, columns), [placed, tiles, columns]);
+  const phone = columns <= 2;
+  const eagerKeys = useMemo(() => {
+    if (!phone) return firstViewportKeys(placed, tiles, columns);
+    const keys = mobileColumnLeadKeys(placed);
+    const lcp = mobileLcpKey(placed);
+    if (lcp) keys.add(lcp);
+    return keys;
+  }, [phone, placed, tiles, columns]);
   const priorityKey = tiles[0]?.key;
+  const priorityKeys = useMemo(() => {
+    if (phone) return eagerKeys;
+    return new Set(priorityKey ? [priorityKey] : []);
+  }, [phone, eagerKeys, priorityKey]);
   // Whether more exists past what is shown: a search ends with its last match; the open wall loops.
   const hasMore = sequence.length > 0 && (urlQuery ? shown < sequence.length : true);
   // A search loads to its end on its own; the open wall stops after three passes.
@@ -458,7 +495,7 @@ export function WorkWall() {
                   key={tile.key}
                   tile={tile}
                   eager={eagerKeys.has(tile.key)}
-                  priority={tile.key === priorityKey}
+                  priority={priorityKeys.has(tile.key)}
                   reduced={reduced}
                 />
               ))}
