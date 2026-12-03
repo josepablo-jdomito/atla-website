@@ -28,11 +28,11 @@ import { buildImageSrcSet, getImageDimensions, getOptimizedImageUrl } from "@sha
 const WIDTHS = [320, 480, 640, 800, 1000, 1280];
 const SIZES = "(min-width: 2000px) 12vw, (min-width: 1440px) 17vw, (min-width: 1200px) 20vw, (min-width: 768px) 33vw, 50vw";
 /**
- * The phone prerender measures a 375 x 812 screen. Only the tiles that start inside that screen
- * have an image URL: the rest of the wall keeps its box and colour, and asks for the file once
- * the visitor scrolls. A phone was starting ~50 images (about 900 KB) before the LCP paint.
- * Sexto Abismo is the mobile LCP. It is the only tile with fetchpriority high, and the one the
- * home preload must name. Every other image on that first screen is eager but low priority.
+ * Every wall image is a real <img> with src and srcset, so a crawler can see the URL. Only Sexto
+ * Abismo, the mobile LCP, is eager and high priority, and it is the image the home preload names.
+ * Every other image is loading=lazy and fetchpriority=low: the preload scanner leaves it alone,
+ * and a fast connection does not get to finish it before that cover paints. Tiles that start
+ * below the phone's first screen also skip layout until they are near (content-visibility).
  */
 export const EAGER_MAX_DESKTOP = 8;
 export const EAGER_MAX_PHONE = 4;
@@ -190,14 +190,17 @@ export const Tile = memo(function Tile({
   eager,
   priority = false,
   quiet = false,
+  below = false,
   reduced,
 }: {
   tile: WallTile;
   eager: boolean;
   /** The LCP image: high priority, and never held at opacity 0 by the fade gate. */
   priority?: boolean;
-  /** Every other image that does have a URL. Low, so it does not share the LCP image's bandwidth. */
+  /** Every other image. Low, so it does not share the LCP image's bandwidth. */
   quiet?: boolean;
+  /** Starts below the phone's first screen. The URL stays in the HTML; layout waits until it is near. */
+  below?: boolean;
   reduced: boolean;
 }) {
   // The priority image starts loaded so the fade gate (data-loaded="false") cannot hide it after
@@ -220,14 +223,26 @@ export const Tile = memo(function Tile({
       className="wall-tile"
       aria-label={tile.title}
       data-loaded={loaded}
+      data-below={below ? "" : undefined}
       // The image's own dominant colour holds the place until it arrives (the palette Sanity computed).
-      style={tile.color ? { background: tile.color, aspectRatio: `${tile.ratio}` } : { aspectRatio: `${tile.ratio}` }}
+      // Below-fold tiles guess their height from a phone column (~180px) so content-visibility
+      // does not collapse them. `auto` then remembers the real size.
+      style={{
+        ...(tile.color ? { background: tile.color } : null),
+        aspectRatio: `${tile.ratio}`,
+        ...(below ? { containIntrinsicSize: `auto ${Math.round(180 / tile.ratio)}px` } : null),
+      }}
     >
       {tile.kind === "video" ? (
         <VideoTile tile={tile} reduced={reduced} />
       ) : (
         <img
           ref={markIfCached}
+          // loading and priority come before the URL. The preload scanner reads the tag in order
+          // and will fetch a src it sees before loading=lazy.
+          loading={eager ? "eager" : "lazy"}
+          {...(priority ? PRIORITY_ATTRS : quiet ? LOW_PRIORITY_ATTRS : null)}
+          decoding={priority ? "sync" : "async"}
           srcSet={buildImageSrcSet(tile.src, WIDTHS, { quality: 82 })}
           sizes={SIZES}
           src={src}
@@ -235,9 +250,6 @@ export const Tile = memo(function Tile({
           width={dims?.width}
           height={dims?.height}
           style={{ aspectRatio: `${tile.ratio}` }}
-          loading={eager ? "eager" : "lazy"}
-          {...(priority ? PRIORITY_ATTRS : quiet ? LOW_PRIORITY_ATTRS : null)}
-          decoding={priority ? "sync" : "async"}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
         />
@@ -402,100 +414,12 @@ export function WorkWall() {
     return all;
   }, [sequence, shown, urlQuery]);
   const placed = useMemo(() => placeInColumns(tiles, columns), [tiles, columns]);
-  // The phone layout, even after a desktop reflow, so the prerender and the first client render
-  // request the same images. Desktop adds the tiles its own viewport needs before first paint.
+  // Phone placement, so the server and the first client render agree on which tile is the LCP
+  // image and which tiles start below that screen.
   const phonePlaced = useMemo(() => placeInColumns(tiles, 2), [tiles]);
   const phoneLive = useMemo(() => viewportKeys(phonePlaced, PRERENDER_VIEWPORT), [phonePlaced]);
-  const [viewport, setViewport] = useState(PRERENDER_VIEWPORT);
-  const [woken, setWoken] = useState<ReadonlySet<string>>(() => new Set());
-  const [scrollArmed, setScrollArmed] = useState(false);
-  useLayoutEffect(() => {
-    if (window.innerWidth < 768) return;
-    setViewport({ width: window.innerWidth, height: window.innerHeight });
-  }, []);
-  // Below-fold files stay out of the first load. The first scroll (not a load-time observer:
-  // a fast connection treats loading=lazy as "fetch it anyway") starts them.
-  useEffect(() => {
-    const arm = () => setScrollArmed(true);
-    window.addEventListener("scroll", arm, { passive: true });
-    window.addEventListener("wheel", arm, { passive: true });
-    window.addEventListener("touchmove", arm, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", arm);
-      window.removeEventListener("wheel", arm);
-      window.removeEventListener("touchmove", arm);
-    };
-  }, []);
-  const screenLive = useMemo(() => viewportKeys(placed, viewport), [placed, viewport]);
   const lcpKey = mobileLcpKey(phonePlaced);
   const highKey = lcpKey && phoneLive.has(lcpKey) ? lcpKey : null;
-  // The document itself only requests the LCP image. The other tiles on the phone's first
-  // screen are the same colour boxes, and they get a URL once that image has painted, so
-  // they are not in the LCP request graph. A wide viewport (before its paint) asks for its
-  // own first screen directly.
-  const liveKeys = useMemo(() => {
-    const keys = new Set(woken);
-    if (highKey) keys.add(highKey);
-    if (viewport.width >= 768) {
-      for (const key of screenLive) keys.add(key);
-    }
-    return keys;
-  }, [woken, highKey, viewport.width, screenLive]);
-  useEffect(() => {
-    if (!scrollArmed || typeof IntersectionObserver === "undefined") return;
-    const nodes = document.querySelectorAll<HTMLElement>(".work-wall [data-deferred]");
-    if (nodes.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target.getAttribute("data-tile") ?? "");
-        if (!hit.some(Boolean)) return;
-        setWoken((current) => {
-          const next = new Set(current);
-          let changed = false;
-          for (const key of hit) {
-            if (key && !next.has(key)) {
-              next.add(key);
-              changed = true;
-            }
-          }
-          return changed ? next : current;
-        });
-      },
-      { rootMargin: "600px 0px" },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, [scrollArmed, liveKeys, shown]);
-  const phone = columns <= 2;
-  const priorityKey = tiles[0]?.key;
-  // After the LCP image has painted, fill in the rest of the phone's first screen.
-  useEffect(() => {
-    const wakeScreen = () => {
-      setWoken((current) => {
-        const next = new Set(current);
-        let changed = false;
-        for (const key of phoneLive) {
-          if (!next.has(key)) {
-            next.add(key);
-            changed = true;
-          }
-        }
-        return changed ? next : current;
-      });
-    };
-    const img = document.querySelector<HTMLImageElement>('img[fetchpriority="high"]');
-    if (img && !img.complete) {
-      const onDone = () => requestAnimationFrame(() => requestAnimationFrame(wakeScreen));
-      img.addEventListener("load", onDone, { once: true });
-      img.addEventListener("error", onDone, { once: true });
-      return () => {
-        img.removeEventListener("load", onDone);
-        img.removeEventListener("error", onDone);
-      };
-    }
-    const frame = requestAnimationFrame(() => requestAnimationFrame(wakeScreen));
-    return () => cancelAnimationFrame(frame);
-  }, [phoneLive]);
   // Whether more exists past what is shown: a search ends with its last match; the open wall loops.
   const hasMore = sequence.length > 0 && (urlQuery ? shown < sequence.length : true);
   // A search loads to its end on its own; the open wall stops after three passes.
@@ -597,28 +521,17 @@ export function WorkWall() {
         <div className="work-wall__columns" style={{ ["--wall-columns" as string]: columns }}>
           {placed.map((column, index) => (
             <div className="work-wall__column" key={index}>
-              {column.map((tile) =>
-                liveKeys.has(tile.key) ? (
-                  <Tile
-                    key={tile.key}
-                    tile={tile}
-                    eager={phoneLive.has(tile.key) || screenLive.has(tile.key)}
-                    priority={phone ? tile.key === highKey : tile.key === priorityKey}
-                    quiet={phone && tile.key !== highKey}
-                    reduced={reduced}
-                  />
-                ) : (
-                  <Link
-                    key={tile.key}
-                    href={pieceHref(tile.slug, tile.src)}
-                    className="wall-tile"
-                    aria-label={tile.title}
-                    data-deferred=""
-                    data-tile={tile.key}
-                    style={tile.color ? { background: tile.color, aspectRatio: `${tile.ratio}` } : { aspectRatio: `${tile.ratio}` }}
-                  />
-                ),
-              )}
+              {column.map((tile) => (
+                <Tile
+                  key={tile.key}
+                  tile={tile}
+                  eager={tile.key === highKey}
+                  priority={tile.key === highKey}
+                  quiet={tile.key !== highKey}
+                  below={!phoneLive.has(tile.key)}
+                  reduced={reduced}
+                />
+              ))}
             </div>
           ))}
         </div>

@@ -276,26 +276,44 @@ describe("Wall tiles", () => {
     return createElement(QueryClientProvider, { client }, createElement(Router, routerProps, createElement(WorkWall)));
   }
 
-  it("server HTML has no fade gate; with no Sexto Abismo cover the wall requests no image", () => {
+  it("server HTML has no fade gate; every wall image is an img with src and srcset, and none is high priority without Sexto Abismo", () => {
     stubMedia();
     const html = renderToString(wall(projects(30), true));
     expect(html).not.toContain("data-fade");
-    // The document asks for the mobile LCP image only. This fixture has none, so every tile is a box.
-    expect(html.match(/<img\b/g)).toBeNull();
-    expect(html.match(/data-deferred=""/g)).toHaveLength(72);
+    expect(html).not.toContain("data-deferred");
+    const imgs = html.match(/<img\b[^>]*>/g) ?? [];
+    expect(imgs).toHaveLength(72);
+    for (const tag of imgs) {
+      expect(tag).toMatch(/\bsrc="/);
+      expect(tag).toMatch(/\bsrcSet="/);
+      expect(tag).toMatch(/loading="lazy"/);
+      expect(tag).toMatch(/fetchpriority="low"/);
+      expect(tag).toMatch(/decoding="async"/);
+    }
     expect(html.match(/fetchpriority="high"/g)).toBeNull();
+    expect(html.match(/loading="eager"/g)).toBeNull();
   });
 
-  it("Sexto Abismo is the only image that asks for high priority", () => {
+  it("Sexto Abismo is the only eager high-priority image, and every other image stays in the HTML", () => {
     stubMedia();
     const data = projects(3);
     data[0].title = "Sexto Abismo";
     const html = renderToString(wall(data, true));
-    expect(html.match(/fetchpriority="high"/g)).toHaveLength(1);
-    const tag = html.match(/<img\b[^>]*alt="Sexto Abismo"[^>]*>/)?.[0] ?? "";
-    expect(tag).toMatch(/fetchpriority="high"/);
+    const imgs = html.match(/<img\b[^>]*>/g) ?? [];
+    expect(imgs.length).toBeGreaterThan(1);
+    const high = imgs.filter((tag) => tag.includes('fetchpriority="high"'));
+    expect(high).toHaveLength(1);
+    expect(high[0]).toMatch(/alt="Sexto Abismo"/);
+    expect(high[0]).toMatch(/loading="eager"/);
+    expect(high[0]).toMatch(/\bsrcSet="/);
     // The preload reads src. On a phone that candidate is 480 wide, the same URL srcset selects.
-    expect(tag).toMatch(/\bsrc="[^"]*\bw=480/);
+    expect(high[0]).toMatch(/\bsrc="[^"]*\bw=480/);
+    for (const tag of imgs.filter((item) => item !== high[0])) {
+      expect(tag).toMatch(/\bsrc="/);
+      expect(tag).toMatch(/\bsrcSet="/);
+      expect(tag).toMatch(/loading="lazy"/);
+      expect(tag).toMatch(/fetchpriority="low"/);
+    }
   });
 
   it("the phone lead is the first two cards of each column, and Sexto Abismo is the mobile LCP image", () => {
