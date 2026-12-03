@@ -795,7 +795,13 @@ async function prerenderRoutes() {
     );
     // The home preloads exactly the images its markup marks high priority, so the hints always match a real request.
     const preloadImages = route.pathname === "/" ? eagerImagePreloads(body) : route.preloadImages;
-    await writeRoutePage(route.pathname, replaceHead(body, createHeadMarkup({ ...route, preloadImages })));
+    let page = replaceHead(body, createHeadMarkup({ ...route, preloadImages }));
+    // The home's LCP element is a picture. The display and body fonts are font-display: swap, and
+    // preloading both (124 KB) made Lighthouse wait on them before it would call the picture painted.
+    if (route.pathname === "/") {
+      page = page.replace(/\n\s*<link rel="preload" as="font"[^>]*>/g, "");
+    }
+    await writeRoutePage(route.pathname, page);
   }
 
   for (const category of categories) {
