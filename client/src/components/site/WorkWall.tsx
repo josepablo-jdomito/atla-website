@@ -161,24 +161,42 @@ function useColumns() {
   return columns;
 }
 
-/** A direct video file: muted, inline, playing only while on screen. Reduced motion shows the poster. */
+/**
+ * A direct video file: muted, inline, playing only while on screen. The still is an <img>, not a
+ * video poster. The preload scanner fetches every poster attribute it sees; a lazy image it does not.
+ */
 function VideoTile({ tile, reduced }: { tile: WallTile; reduced: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const poster = getOptimizedImageUrl(tile.poster || "", { width: 640, quality: 82 }) || tile.poster;
+  const poster = tile.poster ? getOptimizedImageUrl(tile.poster, { width: 480, quality: 82 }) : "";
+  const posterSet = tile.poster ? buildImageSrcSet(tile.poster, WIDTHS, { quality: 82 }) : undefined;
+  const dims = tile.poster ? getImageDimensions(tile.poster) : undefined;
   useInViewPlayback(ref, { enabled: !reduced, preloadOnEnter: true });
   return (
-    <video
-      ref={ref}
-      src={tile.src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      disablePictureInPicture
-      aria-hidden="true"
-      style={{ aspectRatio: `${tile.ratio}` }}
-    />
+    <>
+      {poster ? (
+        <img
+          loading="lazy"
+          {...LOW_PRIORITY_ATTRS}
+          decoding="async"
+          srcSet={posterSet}
+          sizes={SIZES}
+          src={poster}
+          alt=""
+          width={dims?.width}
+          height={dims?.height}
+        />
+      ) : null}
+      <video
+        ref={ref}
+        src={tile.src}
+        muted
+        loop
+        playsInline
+        preload="none"
+        disablePictureInPicture
+        aria-hidden="true"
+      />
+    </>
   );
 }
 
