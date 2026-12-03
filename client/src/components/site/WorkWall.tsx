@@ -427,12 +427,20 @@ export function WorkWall() {
     };
   }, []);
   const screenLive = useMemo(() => viewportKeys(placed, viewport), [placed, viewport]);
+  const lcpKey = mobileLcpKey(phonePlaced);
+  const highKey = lcpKey && phoneLive.has(lcpKey) ? lcpKey : null;
+  // The document itself only requests the LCP image. The other tiles on the phone's first
+  // screen are the same colour boxes, and they get a URL once that image has painted, so
+  // they are not in the LCP request graph. A wide viewport (before its paint) asks for its
+  // own first screen directly.
   const liveKeys = useMemo(() => {
-    const keys = new Set(phoneLive);
-    for (const key of screenLive) keys.add(key);
-    for (const key of woken) keys.add(key);
+    const keys = new Set(woken);
+    if (highKey) keys.add(highKey);
+    if (viewport.width >= 768) {
+      for (const key of screenLive) keys.add(key);
+    }
     return keys;
-  }, [phoneLive, screenLive, woken]);
+  }, [woken, highKey, viewport.width, screenLive]);
   useEffect(() => {
     if (!scrollArmed || typeof IntersectionObserver === "undefined") return;
     const nodes = document.querySelectorAll<HTMLElement>(".work-wall [data-deferred]");
@@ -459,9 +467,35 @@ export function WorkWall() {
     return () => observer.disconnect();
   }, [scrollArmed, liveKeys, shown]);
   const phone = columns <= 2;
-  const lcpKey = mobileLcpKey(phonePlaced);
-  const highKey = lcpKey && phoneLive.has(lcpKey) ? lcpKey : null;
   const priorityKey = tiles[0]?.key;
+  // After the LCP image has painted, fill in the rest of the phone's first screen.
+  useEffect(() => {
+    const wakeScreen = () => {
+      setWoken((current) => {
+        const next = new Set(current);
+        let changed = false;
+        for (const key of phoneLive) {
+          if (!next.has(key)) {
+            next.add(key);
+            changed = true;
+          }
+        }
+        return changed ? next : current;
+      });
+    };
+    const img = document.querySelector<HTMLImageElement>('img[fetchpriority="high"]');
+    if (img && !img.complete) {
+      const onDone = () => requestAnimationFrame(() => requestAnimationFrame(wakeScreen));
+      img.addEventListener("load", onDone, { once: true });
+      img.addEventListener("error", onDone, { once: true });
+      return () => {
+        img.removeEventListener("load", onDone);
+        img.removeEventListener("error", onDone);
+      };
+    }
+    const frame = requestAnimationFrame(() => requestAnimationFrame(wakeScreen));
+    return () => cancelAnimationFrame(frame);
+  }, [phoneLive]);
   // Whether more exists past what is shown: a search ends with its last match; the open wall loops.
   const hasMore = sequence.length > 0 && (urlQuery ? shown < sequence.length : true);
   // A search loads to its end on its own; the open wall stops after three passes.

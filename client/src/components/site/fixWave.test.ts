@@ -276,20 +276,14 @@ describe("Wall tiles", () => {
     return createElement(QueryClientProvider, { client }, createElement(Router, routerProps, createElement(WorkWall)));
   }
 
-  it("server HTML has no fade gate; only the phone's first screen has an image, and nothing is high priority without Sexto Abismo", () => {
+  it("server HTML has no fade gate; with no Sexto Abismo cover the wall requests no image", () => {
     stubMedia();
     const html = renderToString(wall(projects(30), true));
     expect(html).not.toContain("data-fade");
-    // The server lays out the phone wall. Tiles that start on that screen request a file.
-    // The rest keep the box and do not. This fixture has no Sexto Abismo, so no fetchpriority=high.
-    const imgs = html.match(/<img\b/g)?.length ?? 0;
-    const deferred = html.match(/<a\b[^>]*\bdata-deferred=""[^>]*>[\s\S]*?<\/a>/g) ?? [];
-    expect(imgs + deferred.length).toBe(72);
-    expect(imgs).toBeGreaterThan(4);
-    expect(imgs).toBeLessThan(20);
+    // The document asks for the mobile LCP image only. This fixture has none, so every tile is a box.
+    expect(html.match(/<img\b/g)).toBeNull();
+    expect(html.match(/data-deferred=""/g)).toHaveLength(72);
     expect(html.match(/fetchpriority="high"/g)).toBeNull();
-    expect(html.match(/fetchpriority="low"/g)).toHaveLength(imgs);
-    for (const block of deferred) expect(block).not.toContain("<img");
   });
 
   it("Sexto Abismo is the only image that asks for high priority", () => {
