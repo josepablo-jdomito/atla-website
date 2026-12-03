@@ -588,6 +588,11 @@ html[data-consent="open"] .site-explore { display: none; }
   background: var(--site-line);
   line-height: 0;
 }
+/* Below the first screen the box stays (ratio and colour) and the file waits for a scroll. */
+.wall-tile[data-deferred] {
+  width: 100%;
+  flex: 0 0 auto;
+}
 .wall-tile img {
   display: block;
   width: 100%;

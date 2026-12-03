@@ -15,7 +15,7 @@ import Services from "@/pages/Services";
 import Ventures from "@/pages/Ventures";
 import { SiteHeader } from "./SiteHeader";
 import { WorkExplore } from "./WorkExplore";
-import { AUTO_PASSES, EAGER_MAX_DESKTOP, EAGER_MAX_PHONE, Tile, WorkWall, firstViewportKeys, mobileColumnLeadKeys, mobileLcpKey } from "./WorkWall";
+import { AUTO_PASSES, EAGER_MAX_PHONE, Tile, WorkWall, firstViewportKeys, mobileColumnLeadKeys, mobileLcpKey, viewportKeys } from "./WorkWall";
 import { trapTab } from "./focusTrap";
 
 vi.mock("@/lib/ga", () => ({ trackBarSearch: vi.fn(), ga4Event: vi.fn() }));
@@ -276,15 +276,32 @@ describe("Wall tiles", () => {
     return createElement(QueryClientProvider, { client }, createElement(Router, routerProps, createElement(WorkWall)));
   }
 
-  it("server HTML has no fade gate; on a phone the first two cards of each column load eagerly at high priority", () => {
+  it("server HTML has no fade gate; only the phone's first screen has an image, and nothing is high priority without Sexto Abismo", () => {
     stubMedia();
     const html = renderToString(wall(projects(30), true));
     expect(html).not.toContain("data-fade");
-    // The server (and the first client render, for hydration) lays out the phone wall: 2 columns.
-    // The first two cards of each column are eager and high priority. This fixture has no Sexto Abismo.
-    expect(html.match(/loading="eager"/g)).toHaveLength(EAGER_MAX_PHONE);
-    expect(html.match(/fetchpriority="high"/g)).toHaveLength(EAGER_MAX_PHONE);
-    expect(html.match(/loading="lazy"/g)!.length).toBe(72 - EAGER_MAX_PHONE);
+    // The server lays out the phone wall. Tiles that start on that screen request a file.
+    // The rest keep the box and do not. This fixture has no Sexto Abismo, so no fetchpriority=high.
+    const imgs = html.match(/<img\b/g)?.length ?? 0;
+    const deferred = html.match(/<a\b[^>]*\bdata-deferred=""[^>]*>[\s\S]*?<\/a>/g) ?? [];
+    expect(imgs + deferred.length).toBe(72);
+    expect(imgs).toBeGreaterThan(4);
+    expect(imgs).toBeLessThan(20);
+    expect(html.match(/fetchpriority="high"/g)).toBeNull();
+    expect(html.match(/fetchpriority="low"/g)).toHaveLength(imgs);
+    for (const block of deferred) expect(block).not.toContain("<img");
+  });
+
+  it("Sexto Abismo is the only image that asks for high priority", () => {
+    stubMedia();
+    const data = projects(3);
+    data[0].title = "Sexto Abismo";
+    const html = renderToString(wall(data, true));
+    expect(html.match(/fetchpriority="high"/g)).toHaveLength(1);
+    const tag = html.match(/<img\b[^>]*alt="Sexto Abismo"[^>]*>/)?.[0] ?? "";
+    expect(tag).toMatch(/fetchpriority="high"/);
+    // The preload reads src. On a phone that candidate is 480 wide, the same URL srcset selects.
+    expect(tag).toMatch(/\bsrc="[^"]*\bw=480/);
   });
 
   it("the phone lead is the first two cards of each column, and Sexto Abismo is the mobile LCP image", () => {
@@ -297,6 +314,14 @@ describe("Wall tiles", () => {
       ],
       [{ key: "d", title: "Rústico", kind: "image" }],
     ])).toBe("c");
+  });
+
+  it("the phone viewport is every tile that starts on the screen, and the capped helper still stops at four", () => {
+    const tiles = Array.from({ length: 40 }, (_, i) => ({ key: `t${i}`, ratio: 1.5 }));
+    const columns = (n: number) => Array.from({ length: n }, (_, c) => tiles.filter((_, i) => i % n === c));
+    const phone = viewportKeys(columns(2), { width: 375, height: 812 });
+    expect(phone.size).toBeGreaterThan(EAGER_MAX_PHONE);
+    expect(firstViewportKeys(columns(2), tiles, 2, { width: 375, height: 812 }).size).toBe(EAGER_MAX_PHONE);
   });
 
   it("the first viewport is measured from the columns: a phone takes four at most, a short desktop fewer than the cap", () => {

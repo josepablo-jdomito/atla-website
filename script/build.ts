@@ -382,28 +382,25 @@ async function writeHydrationScript(pathname: string, dehydratedState: unknown) 
   );
 }
 
-/** How many wall tiles the prerendered home preloads (red team 10: the first screen was grey slabs). */
-const HOME_PRELOADS = 1;
-
 const unescapeAttr = (value: string) => value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
 /**
- * Preload hints for the home: only the images the markup marks fetchpriority="high" (the first few
- * wall tiles), with the same priority. The other eager tiles are found by the parser on their own;
- * twenty hints used to compete with the CSS and JS on a phone (web quality audit 4.2).
+ * One preload for the home. It has to be the mobile LCP image (Sexto Abismo), not whichever
+ * fetchpriority=high tag happens to come first: that one is a different project, and the hint
+ * was spending the phone's first image request on it.
  */
 function eagerImagePreloads(html: string) {
-  const entries: Array<{ href: string; srcSet?: string; sizes?: string; fetchPriority: "high" }> = [];
-  // Every eager tile is fetchpriority="high" in the markup; only the first gets a preload hint (the LCP tile; more would compete for bandwidth).
-  for (const tag of (html.match(/<img\b[^>]*\bfetchpriority="high"[^>]*>/g) ?? []).slice(0, HOME_PRELOADS)) {
-    const attr = (name: string) => {
-      const match = tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"));
-      return match ? unescapeAttr(match[1]) : undefined;
-    };
-    const href = attr("src");
-    if (href) entries.push({ href, srcSet: attr("srcset"), sizes: attr("sizes"), fetchPriority: "high" });
-  }
-  return entries;
+  const tags = html.match(/<img\b[^>]*>/g) ?? [];
+  const high = tags.filter((tag) => /\bfetchpriority="high"/.test(tag));
+  const chosen = high.find((tag) => /\balt="Sexto Abismo"/.test(tag)) ?? high[0];
+  if (!chosen) return [];
+  const attr = (name: string) => {
+    const match = chosen.match(new RegExp(`\\b${name}="([^"]*)"`, "i"));
+    return match ? unescapeAttr(match[1]) : undefined;
+  };
+  const href = attr("src");
+  if (!href) return [];
+  return [{ href, srcSet: attr("srcset"), sizes: attr("sizes"), fetchPriority: "high" as const }];
 }
 
 function replaceHead(template: string, headMarkup: string) {
