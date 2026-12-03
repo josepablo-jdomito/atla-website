@@ -7,7 +7,7 @@ import { WorkExplore } from "@/components/site/WorkExplore";
 import { AskPanel } from "@/components/site/AskPanel";
 import { useAsk } from "@/lib/askClient";
 import { pieceHref } from "@/lib/askPieces";
-import { PRIORITY_ATTRS, useInViewPlayback } from "@/components/site/media";
+import { LOW_PRIORITY_ATTRS, PRIORITY_ATTRS, useInViewPlayback } from "@/components/site/media";
 import { MotionToggle } from "@/components/site/MotionToggle";
 import {
   ALL as ALL_VALUE,
@@ -28,14 +28,16 @@ import { buildImageSrcSet, getImageDimensions, getOptimizedImageUrl } from "@sha
 const WIDTHS = [320, 480, 640, 800, 1000, 1280];
 const SIZES = "(min-width: 2000px) 12vw, (min-width: 1440px) 17vw, (min-width: 1200px) 20vw, (min-width: 768px) 33vw, 50vw";
 /**
- * Only the tiles of the first viewport load eagerly (perf-network 2: 88 image requests starved the entry
- * script). At most 8 on a desktop, and only the first of those asks for high priority.
- * On a phone, the first two cards of each column load eagerly at high priority. The Sexto Abismo
- * cover is the mobile LCP and sits third in the first column, so it does too. Everything else is lazy.
- * The prerender has no window and measures a 375 x 812 phone.
+ * Every wall image is a real <img> with src and srcset, so a crawler can see the URL. Only Sexto
+ * Abismo, the mobile LCP, is eager and high priority, and it is the image the home preload names.
+ * Every other image is loading=lazy and fetchpriority=low: the preload scanner leaves it alone,
+ * and a fast connection does not get to finish it before that cover paints. Tiles that start
+ * below the phone's first screen also skip layout until they are near (content-visibility).
  */
 export const EAGER_MAX_DESKTOP = 8;
 export const EAGER_MAX_PHONE = 4;
+/** Sequence prefix that stays put at hydration. Covers the phone first screen, which is past eight. */
+const STABLE_HEAD = 16;
 /** First cards of each phone column that load immediately. */
 export const MOBILE_COLUMN_LEAD = 2;
 
@@ -68,8 +70,32 @@ function wallGap(width: number) {
 }
 
 /**
- * The keys of the tiles that start inside the first viewport, in reading order, capped. Heights are in
- * column widths (1 / ratio), the same unit placeInColumns uses, so nothing is measured in the DOM.
+ * Every tile that starts inside the viewport. Heights are in column widths (1 / ratio), the same
+ * unit placeInColumns uses, so nothing is measured in the DOM. Defaults to the phone prerender:
+ * the server and the first client render must agree, and neither may read the window here.
+ */
+export function viewportKeys<T extends { ratio: number; key: string }>(
+  placed: T[][],
+  viewport: { width: number; height: number } = PRERENDER_VIEWPORT,
+): Set<string> {
+  const columns = placed.length;
+  const gap = wallGap(viewport.width);
+  const columnWidth = Math.max(1, (viewport.width - gap * (Math.max(1, columns) + 1)) / Math.max(1, columns));
+  const limit = Math.max(0, viewport.height - HEADER_HEIGHT) / columnWidth;
+  const keys = new Set<string>();
+  for (const column of placed) {
+    let top = 0;
+    for (const tile of column) {
+      if (top >= limit) break;
+      keys.add(tile.key);
+      top += 1 / tile.ratio + gap / columnWidth;
+    }
+  }
+  return keys;
+}
+
+/**
+ * The keys of the tiles that start inside the first viewport, in reading order, capped.
  */
 export function firstViewportKeys<T extends { ratio: number; key: string }>(
   placed: T[][],
@@ -80,18 +106,7 @@ export function firstViewportKeys<T extends { ratio: number; key: string }>(
     : { width: window.innerWidth, height: window.innerHeight },
 ): Set<string> {
   const cap = columns <= 2 ? EAGER_MAX_PHONE : EAGER_MAX_DESKTOP;
-  const gap = wallGap(viewport.width);
-  const columnWidth = Math.max(1, (viewport.width - gap * (Math.max(1, columns) + 1)) / Math.max(1, columns));
-  const limit = Math.max(0, viewport.height - HEADER_HEIGHT) / columnWidth;
-  const inView = new Set<string>();
-  for (const column of placed) {
-    let top = 0;
-    for (const tile of column) {
-      if (top >= limit) break;
-      inView.add(tile.key);
-      top += 1 / tile.ratio + gap / columnWidth;
-    }
-  }
+  const inView = viewportKeys(placed, viewport);
   const keys = new Set<string>();
   for (const tile of order) {
     if (keys.size >= cap) break;
@@ -146,24 +161,42 @@ function useColumns() {
   return columns;
 }
 
-/** A direct video file: muted, inline, playing only while on screen. Reduced motion shows the poster. */
+/**
+ * A direct video file: muted, inline, playing only while on screen. The still is an <img>, not a
+ * video poster. The preload scanner fetches every poster attribute it sees; a lazy image it does not.
+ */
 function VideoTile({ tile, reduced }: { tile: WallTile; reduced: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const poster = getOptimizedImageUrl(tile.poster || "", { width: 640, quality: 82 }) || tile.poster;
+  const poster = tile.poster ? getOptimizedImageUrl(tile.poster, { width: 480, quality: 82 }) : "";
+  const posterSet = tile.poster ? buildImageSrcSet(tile.poster, WIDTHS, { quality: 82 }) : undefined;
+  const dims = tile.poster ? getImageDimensions(tile.poster) : undefined;
   useInViewPlayback(ref, { enabled: !reduced, preloadOnEnter: true });
   return (
-    <video
-      ref={ref}
-      src={tile.src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      disablePictureInPicture
-      aria-hidden="true"
-      style={{ aspectRatio: `${tile.ratio}` }}
-    />
+    <>
+      {poster ? (
+        <img
+          loading="lazy"
+          {...LOW_PRIORITY_ATTRS}
+          decoding="async"
+          srcSet={posterSet}
+          sizes={SIZES}
+          src={poster}
+          alt=""
+          width={dims?.width}
+          height={dims?.height}
+        />
+      ) : null}
+      <video
+        ref={ref}
+        src={tile.src}
+        muted
+        loop
+        playsInline
+        preload="none"
+        disablePictureInPicture
+        aria-hidden="true"
+      />
+    </>
   );
 }
 
@@ -174,14 +207,23 @@ export const Tile = memo(function Tile({
   tile,
   eager,
   priority = false,
+  quiet = false,
+  below = false,
   reduced,
 }: {
   tile: WallTile;
   eager: boolean;
+  /** The LCP image: high priority, and never held at opacity 0 by the fade gate. */
   priority?: boolean;
+  /** Every other image. Low, so it does not share the LCP image's bandwidth. */
+  quiet?: boolean;
+  /** Starts below the phone's first screen. The URL stays in the HTML; layout waits until it is near. */
+  below?: boolean;
   reduced: boolean;
 }) {
-  const [loaded, setLoaded] = useState(tile.kind === "video");
+  // The priority image starts loaded so the fade gate (data-loaded="false") cannot hide it after
+  // hydration. On a slow phone that race waited out the bundle before the cover could paint.
+  const [loaded, setLoaded] = useState(tile.kind === "video" || priority);
   // A search or filter rebuilds the wall and remounts every tile. An image the browser already has
   // must not fade in from zero again (the "blink", motion pass 2026-11-05): it mounts as loaded.
   const markIfCached = (img: HTMLImageElement | null) => {
@@ -190,30 +232,42 @@ export const Tile = memo(function Tile({
   const [failed, setFailed] = useState(false);
   const dims = getImageDimensions(tile.src);
   if (failed) return null;
+  // 480 is the candidate a phone picks from srcset (50vw at 1.75x). It is also the src, so a
+  // scanner that fetches src and the srcset choice asks for one file, not two.
+  const src = getOptimizedImageUrl(tile.src, { width: 480, quality: 82 }) || tile.src;
   return (
     <Link
       href={pieceHref(tile.slug, tile.src)}
       className="wall-tile"
       aria-label={tile.title}
       data-loaded={loaded}
+      data-below={below ? "" : undefined}
       // The image's own dominant colour holds the place until it arrives (the palette Sanity computed).
-      style={tile.color ? { background: tile.color } : undefined}
+      // Below-fold tiles guess their height from a phone column (~180px) so content-visibility
+      // does not collapse them. `auto` then remembers the real size.
+      style={{
+        ...(tile.color ? { background: tile.color } : null),
+        aspectRatio: `${tile.ratio}`,
+        ...(below ? { containIntrinsicSize: `auto ${Math.round(180 / tile.ratio)}px` } : null),
+      }}
     >
       {tile.kind === "video" ? (
         <VideoTile tile={tile} reduced={reduced} />
       ) : (
         <img
           ref={markIfCached}
-          src={getOptimizedImageUrl(tile.src, { width: 640, quality: 82 }) || tile.src}
+          // loading and priority come before the URL. The preload scanner reads the tag in order
+          // and will fetch a src it sees before loading=lazy.
+          loading={eager ? "eager" : "lazy"}
+          {...(priority ? PRIORITY_ATTRS : quiet ? LOW_PRIORITY_ATTRS : null)}
+          decoding={priority ? "sync" : "async"}
           srcSet={buildImageSrcSet(tile.src, WIDTHS, { quality: 82 })}
           sizes={SIZES}
+          src={src}
           alt={tile.title}
           width={dims?.width}
           height={dims?.height}
           style={{ aspectRatio: `${tile.ratio}` }}
-          loading={eager ? "eager" : "lazy"}
-          {...(priority ? PRIORITY_ATTRS : null)}
-          decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
         />
@@ -329,8 +383,10 @@ export function WorkWall() {
   const sequence = useMemo(() => {
     const base = buildWallSequence(ranked.projects, 0, Boolean(urlQuery));
     if (seed === 0 || urlQuery) return base;
-    const head = base.slice(0, EAGER_MAX_DESKTOP);
-    const tail = shuffled(base.slice(EAGER_MAX_DESKTOP), seededRandom(seed));
+    // The phone's first screen is more than eight tiles. Those stay in the server's order so
+    // hydration does not swap the LCP image for a shuffled one.
+    const head = base.slice(0, STABLE_HEAD);
+    const tail = shuffled(base.slice(STABLE_HEAD), seededRandom(seed));
     return [...head, ...tail];
   }, [ranked.projects, seed, urlQuery]);
 
@@ -376,19 +432,12 @@ export function WorkWall() {
     return all;
   }, [sequence, shown, urlQuery]);
   const placed = useMemo(() => placeInColumns(tiles, columns), [tiles, columns]);
-  const phone = columns <= 2;
-  const eagerKeys = useMemo(() => {
-    if (!phone) return firstViewportKeys(placed, tiles, columns);
-    const keys = mobileColumnLeadKeys(placed);
-    const lcp = mobileLcpKey(placed);
-    if (lcp) keys.add(lcp);
-    return keys;
-  }, [phone, placed, tiles, columns]);
-  const priorityKey = tiles[0]?.key;
-  const priorityKeys = useMemo(() => {
-    if (phone) return eagerKeys;
-    return new Set(priorityKey ? [priorityKey] : []);
-  }, [phone, eagerKeys, priorityKey]);
+  // Phone placement, so the server and the first client render agree on which tile is the LCP
+  // image and which tiles start below that screen.
+  const phonePlaced = useMemo(() => placeInColumns(tiles, 2), [tiles]);
+  const phoneLive = useMemo(() => viewportKeys(phonePlaced, PRERENDER_VIEWPORT), [phonePlaced]);
+  const lcpKey = mobileLcpKey(phonePlaced);
+  const highKey = lcpKey && phoneLive.has(lcpKey) ? lcpKey : null;
   // Whether more exists past what is shown: a search ends with its last match; the open wall loops.
   const hasMore = sequence.length > 0 && (urlQuery ? shown < sequence.length : true);
   // A search loads to its end on its own; the open wall stops after three passes.
@@ -494,8 +543,10 @@ export function WorkWall() {
                 <Tile
                   key={tile.key}
                   tile={tile}
-                  eager={eagerKeys.has(tile.key)}
-                  priority={priorityKeys.has(tile.key)}
+                  eager={tile.key === highKey}
+                  priority={tile.key === highKey}
+                  quiet={tile.key !== highKey}
+                  below={!phoneLive.has(tile.key)}
                   reduced={reduced}
                 />
               ))}

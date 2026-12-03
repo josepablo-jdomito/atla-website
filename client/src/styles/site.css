@@ -588,6 +588,11 @@ html[data-consent="open"] .site-explore { display: none; }
   background: var(--site-line);
   line-height: 0;
 }
+/* Below the phone's first screen the URL stays in the <img>, but layout (and so the download)
+   waits until the tile is near. The box keeps its ratio, so nothing jumps when it arrives. */
+.wall-tile[data-below] {
+  content-visibility: auto;
+}
 .wall-tile img {
   display: block;
   width: 100%;
@@ -599,6 +604,9 @@ html[data-consent="open"] .site-explore { display: none; }
    tiles in the server HTML are never held at opacity 0 waiting for the bundle. */
 .work-wall[data-fade] .wall-tile[data-loaded="false"] img { opacity: 0; }
 .wall-tile video { display: block; width: 100%; height: auto; object-fit: cover; }
+/* The still is the <img>. The video sits on top of it once it plays, so the tile does not grow. */
+.wall-tile:has(video) { position: relative; }
+.wall-tile:has(video) video { position: absolute; inset: 0; height: 100%; }
 .work-wall__empty { margin: var(--space-8) 0; font-size: var(--t-small); color: var(--site-muted); }
 /* While /api/projects loads: colour blocks in the wall's rhythm, no images. */
 .wall-tile--placeholder { width: 100%; }
