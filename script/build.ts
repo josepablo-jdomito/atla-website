@@ -19,6 +19,7 @@ import { buildArticleBreadcrumb, buildBlogPostingSchema } from "../client/src/li
 import { buildProjectPageView, buildProjectSeoHead, frameImage, projectFirstFrame } from "../client/src/lib/projectPage.ts";
 import { formatJournalMetaTitle, toAbsoluteUrl } from "../client/src/lib/seoSchema.ts";
 import { industryServiceSchemaForPath } from "../client/src/lib/serviceSchema.ts";
+import { LOTE_PAGES } from "../client/src/content/lote1Pages.ts";
 import { buildServicesStructuredData } from "../client/src/lib/sitePageSchema.ts";
 import { siteCopy } from "../client/src/content/siteCopy.ts";
 import { withSelectedWork } from "../client/src/lib/llmsTxt.ts";
@@ -470,6 +471,15 @@ function routePageModule(pathname: string) {
     "/saas-branding": "AtlaSaasBranding",
     "/saas-rebranding": "AtlaSaasRebranding",
     "/startup-branding": "AtlaStartupBranding",
+    "/b2b-saas-branding": "AtlaB2bSaasBranding",
+    "/ai-startup-branding": "AtlaAiStartupBranding",
+    "/devtools-branding": "AtlaDevtoolsBranding",
+    "/fintech-branding": "AtlaFintechBranding",
+    "/cybersecurity-branding": "AtlaCybersecurityBranding",
+    "/healthtech-branding": "AtlaHealthtechBranding",
+    "/climate-tech-branding": "AtlaClimateTechBranding",
+    "/pitch-deck-design": "AtlaPitchDeckDesign",
+    "/motion-design": "AtlaMotionDesign",
     "/branding-agency-austin": "AtlaBrandingAgencyAustin",
     "/brand-strategy": "AtlaBrandStrategy",
     "/how-we-work": "AtlaHowWeWork",
@@ -607,7 +617,19 @@ async function prerenderRoutes() {
   const workFeaturedProject = projects[0];
   const workFeaturedImage = workFeaturedProject ? resolveProjectHeroImage(workFeaturedProject) : DEFAULT_OG_IMAGE_URL;
 
-  const staticRoutes = [
+  type StaticRoute = {
+    pathname: string;
+    title: string;
+    description: string;
+    image?: string;
+    preloadImage?: string;
+    preloadImages?: Array<{ href: string; srcSet?: string; sizes?: string; fetchPriority?: "high" }>;
+    robots?: string;
+    includeInSitemap: boolean;
+    structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  };
+
+  const staticRoutes: StaticRoute[] = [
     {
       pathname: "/",
       title: formatMetaTitle("Atla", "Strategy-Led Branding Studio"),
@@ -696,22 +718,22 @@ async function prerenderRoutes() {
     {
       pathname: "/saas-branding",
       title: formatMetaTitle("SaaS Branding Agency for Software Companies", "Atla"),
-      description: "Brand strategy and identity for SaaS companies. Positioning and digital systems for software teams that need clearer differentiation.",
+      description: "Most SaaS brands look interchangeable. Positioning, identity, website and decks built as one system for software companies that want to be remembered.",
       image: workFeaturedImage,
       includeInSitemap: true,
-      structuredData: industryServiceSchemaForPath("/saas-branding"),
+      structuredData: LOTE_PAGES.find((page) => page.path === "/saas-branding")?.schema as Record<string, unknown>,
     },
     {
       pathname: "/saas-rebranding",
-      title: formatMetaTitle("SaaS Rebranding Agency", "Identity for Growing Software Teams"),
-      description: "Atla rebuilds brand strategy and identity for SaaS companies that have outgrown the launch brand. See the rebrand work for Anything AI.",
+      title: formatMetaTitle("SaaS Rebranding Agency for Funded Software Companies", "Atla"),
+      description: "When the product, the name or the market moved and the brand did not. Strategy, identity, site and decks rebuilt as one system for the company you are now.",
       image: workFeaturedImage,
       includeInSitemap: true,
-      structuredData: industryServiceSchemaForPath("/saas-rebranding"),
+      structuredData: LOTE_PAGES.find((page) => page.path === "/saas-rebranding")?.schema as Record<string, unknown>,
     },
     {
       pathname: "/startup-branding",
-      title: formatMetaTitle("Startup Branding Agency", "Brand Identity for Funded Startups"),
+      title: formatMetaTitle("Startup Branding Agency for Funded Startups", "Atla"),
       description: "Atla builds brand strategy and identity for startups before and after a raise. See the work for Anything AI and Pathize Health.",
       image: workFeaturedImage,
       includeInSitemap: true,
@@ -789,6 +811,18 @@ async function prerenderRoutes() {
       includeInSitemap: false,
     },
   ];
+
+  for (const page of LOTE_PAGES) {
+    if (staticRoutes.some((route) => route.pathname === page.path)) continue;
+    staticRoutes.push({
+      pathname: page.path,
+      title: formatMetaTitle(page.title, "Atla"),
+      description: page.description,
+      image: workFeaturedImage,
+      includeInSitemap: true,
+      structuredData: page.schema as Record<string, unknown>,
+    });
+  }
 
   for (const route of staticRoutes) {
     const body = await injectPrerenderedApp(

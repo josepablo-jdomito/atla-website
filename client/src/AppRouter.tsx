@@ -38,6 +38,15 @@ type AppRouterProps = {
   AtlaSaasBranding: RouteComponent;
   AtlaSaasRebranding: RouteComponent;
   AtlaStartupBranding: RouteComponent;
+  AtlaB2bSaasBranding: RouteComponent;
+  AtlaAiStartupBranding: RouteComponent;
+  AtlaDevtoolsBranding: RouteComponent;
+  AtlaFintechBranding: RouteComponent;
+  AtlaCybersecurityBranding: RouteComponent;
+  AtlaHealthtechBranding: RouteComponent;
+  AtlaClimateTechBranding: RouteComponent;
+  AtlaPitchDeckDesign: RouteComponent;
+  AtlaMotionDesign: RouteComponent;
   AtlaBrandingAgencyAustin: RouteComponent;
   AtlaBrandStrategy: RouteComponent;
   AtlaHowWeWork: RouteComponent;
@@ -66,6 +75,15 @@ export function AppRouter({
   AtlaSaasBranding,
   AtlaSaasRebranding,
   AtlaStartupBranding,
+  AtlaB2bSaasBranding,
+  AtlaAiStartupBranding,
+  AtlaDevtoolsBranding,
+  AtlaFintechBranding,
+  AtlaCybersecurityBranding,
+  AtlaHealthtechBranding,
+  AtlaClimateTechBranding,
+  AtlaPitchDeckDesign,
+  AtlaMotionDesign,
   AtlaBrandingAgencyAustin,
   AtlaBrandStrategy,
   AtlaHowWeWork,
@@ -89,6 +107,15 @@ export function AppRouter({
       <Route path="/saas-branding" component={AtlaSaasBranding} />
       <Route path="/saas-rebranding" component={AtlaSaasRebranding} />
       <Route path="/startup-branding" component={AtlaStartupBranding} />
+      <Route path="/b2b-saas-branding" component={AtlaB2bSaasBranding} />
+      <Route path="/ai-startup-branding" component={AtlaAiStartupBranding} />
+      <Route path="/devtools-branding" component={AtlaDevtoolsBranding} />
+      <Route path="/fintech-branding" component={AtlaFintechBranding} />
+      <Route path="/cybersecurity-branding" component={AtlaCybersecurityBranding} />
+      <Route path="/healthtech-branding" component={AtlaHealthtechBranding} />
+      <Route path="/climate-tech-branding" component={AtlaClimateTechBranding} />
+      <Route path="/pitch-deck-design" component={AtlaPitchDeckDesign} />
+      <Route path="/motion-design" component={AtlaMotionDesign} />
       <Route path="/branding-agency-austin" component={AtlaBrandingAgencyAustin} />
       <Route path="/brand-strategy" component={AtlaBrandStrategy} />
       <Route path="/how-we-work" component={AtlaHowWeWork} />
