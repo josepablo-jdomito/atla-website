@@ -17,8 +17,8 @@ export default function AtlaStartupBranding() {
   return (
     <AtlaLongformLayout
       pathname="/startup-branding"
-      title="Startup Branding Agency"
-      titleSuffix="Brand Identity for Funded Startups"
+      title="Startup Branding Agency for Funded Startups"
+      titleSuffix="Atla"
       description="Atla builds brand strategy and identity for startups before and after a raise. See the work for Anything AI and Pathize Health."
       structuredData={buildServiceSchema(SERVICE_PAGE)}
     >
@@ -91,6 +91,25 @@ export default function AtlaStartupBranding() {
           </a>{" "}
           page goes deeper on product and marketing systems.
         </LongformParagraph>
+        <LongformParagraph>
+          By category:{" "}
+          <a href="/ai-startup-branding" className="longform-link">
+            AI startups
+          </a>
+          ,{" "}
+          <a href="/fintech-branding" className="longform-link">
+            fintech
+          </a>
+          ,{" "}
+          <a href="/healthtech-branding" className="longform-link">
+            healthtech
+          </a>{" "}
+          and{" "}
+          <a href="/climate-tech-branding" className="longform-link">
+            climate tech
+          </a>
+          .
+        </LongformParagraph>
       </LongformSection>
 
       <LongformSection title="How we work">
@@ -119,27 +138,27 @@ export default function AtlaStartupBranding() {
 
       <LongformSection title="Startups we've branded">
         <LongformParagraph>
-          <strong>
-            <a href="/projects/anything-ai" className="longform-link">
-              Anything AI
-            </a>
-            .
-          </strong>{" "}
-          Anything is an AI-powered creative platform built on the freedom to create anything. Its previous identity leaned
-          too heavily on the language of technology. The rebrand had to express boundless potential without falling into
-          the visual clichés of AI. We centered the new identity on the word "any," drew a custom wordmark to feel light
-          and fluid, built a color system of sky-inspired gradients and designed an abstract symbol of layered forms.
-          Branding, web design, animation and digital product, New York City, 2026.
+          <strong>Anything AI.</strong> Anything, first called Create, is an AI app builder: you type what you want and it
+          comes back as a working product. The company came to Atla with a launch date on the calendar and a brand to
+          rebuild before it. In the middle of the project the team chose the name Anything, and the identity had to carry
+          it. The brand became typographic, an editorial serif italic set against a plain grotesk, and stayed free of the
+          glow and gradients the category leans on. Website, brand identity and motion, United States, 2026. A rebrand. The
+          funding round that followed made TechCrunch.{" "}
+          <a href="/projects/anything-ai" className="longform-link">
+            See Anything AI
+          </a>
+          .
         </LongformParagraph>
         <LongformParagraph>
-          <strong>
-            <a href="/projects/pathize-health" className="longform-link">
-              Pathize Health
-            </a>
-            .
-          </strong>{" "}
-          Brand identity and digital presence for a health-tech SaaS platform focused on patient wellness and clinical
-          communication. Branding, identity system, digital product and strategy, Los Angeles, 2024.
+          <strong>Pathize Health.</strong> Pathize Health built an app for people living with Long COVID, ME/CFS and POTS.
+          The app reads data from wearables like Apple Health, Fitbit, Garmin and Polar, and helps each person pace the day
+          against a personal limit. In 2023 the team came to Atla on a referral. We built the brand identity and the brand
+          strategy, plus pages for the website: a heart icon made of pills that meet, Cooper Light and Circular on cream,
+          sky blue, mint and mustard. United States.{" "}
+          <a href="/projects/pathize-health" className="longform-link">
+            See Pathize Health
+          </a>
+          .
         </LongformParagraph>
       </LongformSection>
 

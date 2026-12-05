@@ -22,6 +22,15 @@ import AtlaWellnessBranding from "./pages/AtlaWellnessBranding";
 import AtlaSaasBranding from "./pages/AtlaSaasBranding";
 import AtlaSaasRebranding from "./pages/AtlaSaasRebranding";
 import AtlaStartupBranding from "./pages/AtlaStartupBranding";
+import AtlaB2bSaasBranding from "./pages/AtlaB2bSaasBranding";
+import AtlaAiStartupBranding from "./pages/AtlaAiStartupBranding";
+import AtlaDevtoolsBranding from "./pages/AtlaDevtoolsBranding";
+import AtlaFintechBranding from "./pages/AtlaFintechBranding";
+import AtlaCybersecurityBranding from "./pages/AtlaCybersecurityBranding";
+import AtlaHealthtechBranding from "./pages/AtlaHealthtechBranding";
+import AtlaClimateTechBranding from "./pages/AtlaClimateTechBranding";
+import AtlaPitchDeckDesign from "./pages/AtlaPitchDeckDesign";
+import AtlaMotionDesign from "./pages/AtlaMotionDesign";
 import AtlaBrandingAgencyAustin from "./pages/AtlaBrandingAgencyAustin";
 import AtlaBrandStrategy from "./pages/AtlaBrandStrategy";
 import AtlaHowWeWork from "./pages/AtlaHowWeWork";
@@ -118,6 +127,15 @@ export function renderPrerenderedRoute(
         AtlaSaasBranding,
         AtlaSaasRebranding,
         AtlaStartupBranding,
+        AtlaB2bSaasBranding,
+        AtlaAiStartupBranding,
+        AtlaDevtoolsBranding,
+        AtlaFintechBranding,
+        AtlaCybersecurityBranding,
+        AtlaHealthtechBranding,
+        AtlaClimateTechBranding,
+        AtlaPitchDeckDesign,
+        AtlaMotionDesign,
         AtlaBrandingAgencyAustin,
         AtlaBrandStrategy,
         AtlaHowWeWork,
