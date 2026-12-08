@@ -1,4 +1,24 @@
-import { ORGANIZATION_NAME, SITE_ORIGIN } from "../../../shared/siteSeo.ts";
+import {
+  AUSTIN_ADDRESS,
+  AUSTIN_ADDRESS_COUNTRY,
+  AUSTIN_ADDRESS_LOCALITY,
+  AUSTIN_ADDRESS_REGION,
+  AUSTIN_POSTAL_CODE,
+  AUSTIN_STREET_ADDRESS,
+  ORGANIZATION_LOGO_URL,
+  ORGANIZATION_NAME,
+  SITE_ORIGIN,
+  SOCIAL_PROFILES,
+} from "../../../shared/siteSeo.ts";
+
+/** ProfessionalService @id for /branding-agency-austin. The Service on that page points here. */
+export const AUSTIN_LOCAL_ID = `${SITE_ORIGIN}/#local`;
+
+const AUSTIN_BASED = `Atla is based in Austin, Texas, at ${AUSTIN_ADDRESS}. The team also works from Mexico City, Barcelona, Lima and Caracas.`;
+const AUSTIN_ABROAD = "We build brand strategy and identity for companies in the United States and abroad.";
+
+/** Visible paragraph under "Based in Austin, Texas". The FAQ reuses the same sentences. */
+export const AUSTIN_LOCAL_BODY = `${AUSTIN_BASED} ${AUSTIN_ABROAD}`;
 
 /**
  * Service + FAQPage JSON-LD for the industry landing pages. Shared by the pages
@@ -18,24 +38,48 @@ export type ServiceSchemaInput = {
 };
 
 export function buildServiceSchema({ path, name, description, faqItems }: ServiceSchemaInput) {
-  const schema: Array<Record<string, unknown>> = [
-    {
+  const austinLocal = path === "/branding-agency-austin";
+  const schema: Array<Record<string, unknown>> = [];
+
+  if (austinLocal) {
+    schema.push({
       "@context": "https://schema.org",
-      "@type": "Service",
-      name,
-      description,
-      url: `${SITE_ORIGIN}${path}`,
-      areaServed: ["United States", "Latin America"],
-      provider: {
-        "@type": "Organization",
-        name: ORGANIZATION_NAME,
-        url: SITE_ORIGIN,
+      "@type": "ProfessionalService",
+      "@id": AUSTIN_LOCAL_ID,
+      name: ORGANIZATION_NAME,
+      url: `${SITE_ORIGIN}/`,
+      logo: ORGANIZATION_LOGO_URL,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: AUSTIN_STREET_ADDRESS,
+        addressLocality: AUSTIN_ADDRESS_LOCALITY,
+        addressRegion: AUSTIN_ADDRESS_REGION,
+        postalCode: AUSTIN_POSTAL_CODE,
+        addressCountry: AUSTIN_ADDRESS_COUNTRY,
       },
-    },
-  ];
+      areaServed: ["United States", "Latin America"],
+      sameAs: SOCIAL_PROFILES.map((profile) => profile.href),
+    });
+  }
+
+  schema.push({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: `${SITE_ORIGIN}${path}`,
+    areaServed: ["United States", "Latin America"],
+    provider: austinLocal
+      ? { "@id": AUSTIN_LOCAL_ID }
+      : {
+          "@type": "Organization",
+          name: ORGANIZATION_NAME,
+          url: SITE_ORIGIN,
+        },
+  });
 
   if (faqItems && faqItems.length > 0) {
-    schema.push({
+    const faq: Record<string, unknown> = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faqItems.map((item) => ({
@@ -46,7 +90,9 @@ export function buildServiceSchema({ path, name, description, faqItems }: Servic
           text: typeof item.answer === "string" ? item.answer : "",
         },
       })),
-    });
+    };
+    if (austinLocal) faq.url = `${SITE_ORIGIN}${path}`;
+    schema.push(faq);
   }
 
   return schema;
@@ -205,8 +251,26 @@ export const INDUSTRY_SERVICE_PAGES = {
     name: "A branding agency working from Austin",
     description:
       "A branding studio working from Austin. Brand strategy and identity for companies in the US and abroad. See work for Anything AI and Angeles Wellness.",
-    // The page has no FAQ, so buildServiceSchema emits the Service block only.
-    faqItems: [],
+    faqItems: [
+      {
+        question: "Where is Atla based?",
+        answer: AUSTIN_BASED,
+      },
+      {
+        question: "Do you work with companies outside Austin?",
+        answer: `Yes. ${AUSTIN_ABROAD}`,
+      },
+      {
+        question: "What does an Austin branding project with Atla include?",
+        answer:
+          "A brand system at Atla is strategy, identity and guidelines, built by one team. When the job calls for it, the same team takes the system through a full build: website, decks, social and packaging.",
+      },
+      {
+        question: "How does a project start?",
+        answer:
+          "Every project follows the same steps, scaled to scope: read the market, talk to your people, pick the position, design the system, and hand it over.",
+      },
+    ],
   },
 } satisfies Record<string, ServiceSchemaInput & { faqItems: ServiceFaqItem[] }>;
 

@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Project } from "@shared/schema";
 import { siteCopy } from "@/content/siteCopy";
+import { AUSTIN_ADDRESS } from "@shared/siteSeo";
 import { buildSelectedWorkSection, withSelectedWork } from "./llmsTxt";
 
 const LLMS = readFileSync(path.resolve(import.meta.dirname, "../../public/llms.txt"), "utf8");
@@ -56,6 +57,14 @@ describe("llms.txt source", () => {
       expect(LLMS).toContain(heading);
     }
     expect(LLMS).toContain("filterable by sector, discipline, place and year");
+  });
+
+  it("names the Austin studio once, in Studio, with the one address", () => {
+    const studio = LLMS.slice(LLMS.indexOf("## Studio"), LLMS.indexOf("## Services"));
+    const line = `- [Austin branding agency](https://www.atla.design/branding-agency-austin): Atla is based in Austin, Texas, at ${AUSTIN_ADDRESS}`;
+    expect(studio).toContain(line);
+    expect(LLMS.split(line)).toHaveLength(2);
+    expect(AUSTIN_ADDRESS).toBe("600 Congress Ave, Fl 14, Austin, TX 78701");
   });
 });
 
