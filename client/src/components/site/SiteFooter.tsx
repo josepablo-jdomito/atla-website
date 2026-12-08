@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link } from "wouter";
 import { OPEN_CONSENT_EVENT } from "@/components/atla/AnalyticsConsent";
 import { siteCopy } from "@/content/siteCopy";
-import { CONTACT_EMAIL, SOCIAL_PROFILES } from "@shared/siteSeo";
+import { AUSTIN_ADDRESS, CONTACT_EMAIL, SOCIAL_PROFILES } from "@shared/siteSeo";
 
 const { footer } = siteCopy;
 
@@ -107,6 +107,7 @@ export function SiteFooter({ slim = false }: { slim?: boolean } = {}) {
                 </li>
               ))}
             </ul>
+            <address className="site-footer__address">{AUSTIN_ADDRESS}</address>
           </div>
         </div>
         )}

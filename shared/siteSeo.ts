@@ -1,6 +1,13 @@
 export const SITE_ORIGIN = "https://www.atla.design";
 export const SITE_NAME = "Atla";
 export const ORGANIZATION_NAME = "Atla";
+/** The one public Austin address. Schema splits the street line; every visible use is this full string. */
+export const AUSTIN_STREET_ADDRESS = "600 Congress Ave, Fl 14";
+export const AUSTIN_ADDRESS_LOCALITY = "Austin";
+export const AUSTIN_ADDRESS_REGION = "TX";
+export const AUSTIN_POSTAL_CODE = "78701";
+export const AUSTIN_ADDRESS_COUNTRY = "US";
+export const AUSTIN_ADDRESS = `${AUSTIN_STREET_ADDRESS}, ${AUSTIN_ADDRESS_LOCALITY}, ${AUSTIN_ADDRESS_REGION} ${AUSTIN_POSTAL_CODE}`;
 export const ORGANIZATION_LOGO_URL = `${SITE_ORIGIN}/figmaAssets/logo.svg`;
 export const DEFAULT_OG_IMAGE_URL = `${SITE_ORIGIN}/share/default.png`;
 export const MAX_META_TITLE_LENGTH = 60;

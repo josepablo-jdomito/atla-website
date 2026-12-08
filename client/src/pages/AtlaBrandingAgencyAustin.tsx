@@ -4,13 +4,15 @@ import {
   AtlaLongformLayout,
   LongformAction,
   LongformCta,
+  LongformFaqItem,
   LongformHero,
   LongformParagraph,
   LongformSection,
+  LongformSubTitle,
 } from "@/components/atla/AtlaLongformLayout";
 import { PRIORITY_ATTRS } from "@/components/site/media";
 import { useSiteProjects, type SiteProject } from "@/components/site/siteProjects";
-import { INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "@/lib/serviceSchema";
+import { AUSTIN_LOCAL_BODY, INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "@/lib/serviceSchema";
 import { buildImageSrcSet, getImageDimensions, getOptimizedImageUrl } from "@shared/imageDelivery";
 
 /**
@@ -59,6 +61,13 @@ const COPY = {
     scope: { href: "/services", label: "services" },
     after: ".",
   },
+  based: {
+    title: "Based in Austin, Texas",
+    body: AUSTIN_LOCAL_BODY,
+  },
+  faq: {
+    title: "Austin FAQ",
+  },
   cta: {
     title: "Start a project",
     body: "Tell us about the brand and what it needs to do next. We will tell you if we are the right fit.",
@@ -67,6 +76,7 @@ const COPY = {
 } as const;
 
 const SERVICE_PAGE = INDUSTRY_SERVICE_PAGES.brandingAgencyAustin;
+const FAQ_ITEMS = SERVICE_PAGE.faqItems;
 
 /** Same widths the project film strip asks for, so a case hero is the asset the project page opens on. */
 const CASE_WIDTHS = [480, 800, 1200, 1600, 2000, 2400];
@@ -160,6 +170,19 @@ export default function AtlaBrandingAgencyAustin() {
           </a>
           {COPY.how.after}
         </LongformParagraph>
+      </LongformSection>
+
+      <LongformSection title={COPY.based.title}>
+        <LongformParagraph>{COPY.based.body}</LongformParagraph>
+      </LongformSection>
+
+      <LongformSection title={COPY.faq.title}>
+        {FAQ_ITEMS.map((item) => (
+          <LongformFaqItem key={item.question}>
+            <LongformSubTitle>{item.question}</LongformSubTitle>
+            <LongformParagraph>{item.answer}</LongformParagraph>
+          </LongformFaqItem>
+        ))}
       </LongformSection>
 
       <LongformCta

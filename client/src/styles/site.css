@@ -447,6 +447,15 @@ html[data-consent="open"] .site-explore { display: none; }
    so the rows sit 44 apart. The head's margin gives back the 13 px the first row's padding adds. */
 .site-footer__list { display: flex; flex-direction: column; gap: 0; list-style: none; margin: -13px 0 0; padding: 0; font-weight: 500; }
 .site-footer__cities li { display: flex; align-items: center; min-height: 44px; }
+/* The street address under the cities. Same 14px Medium as the list; not the browser's italic address. */
+.site-footer__address {
+  display: block;
+  max-width: 14rem;
+  margin: var(--space-1) 0 0;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4;
+}
 .site-footer__link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
 .site-footer__link:hover,
 .site-footer__link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }

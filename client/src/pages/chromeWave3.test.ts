@@ -13,7 +13,7 @@ import AtlaTerms from "./AtlaTerms";
 import About from "./About";
 import { SiteFooter, SITE_CITIES } from "@/components/site/SiteFooter";
 import { siteCopy } from "@/content/siteCopy";
-import { CONTACT_EMAIL } from "@shared/siteSeo";
+import { AUSTIN_ADDRESS, CONTACT_EMAIL } from "@shared/siteSeo";
 
 vi.mock("@/hooks/use-analytics", () => ({ trackEvent: vi.fn() }));
 
@@ -77,6 +77,16 @@ describe("The footer: JP's Figma on paper (2026-11-06)", () => {
     expect(footer.querySelector(".site-footer__button")?.textContent).toBe("Analytics cookies");
     // No clocks beside the cities: no numbers on the site.
     expect(footer.querySelector(".site-footer__cities")?.textContent).not.toMatch(/\d/);
+    const address = footer.querySelector(".site-footer__column address");
+    expect(address?.textContent).toBe(AUSTIN_ADDRESS);
+    expect(address?.textContent).toBe("600 Congress Ave, Fl 14, Austin, TX 78701");
+    expect(footer.textContent).not.toMatch(/Suite 1400|Floor 14/);
+  });
+
+  it("leaves the address off the slim footer", () => {
+    render(() => createElement(SiteFooter, { slim: true }));
+    expect(container.querySelector("address")).toBeNull();
+    expect(container.querySelector(".site-footer__cities")).toBeNull();
   });
 });
 
