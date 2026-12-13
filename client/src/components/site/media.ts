@@ -5,6 +5,8 @@ import { useEffect, useSyncExternalStore, type RefObject } from "react";
  * Spread it onto an <img> that should win the network race: `{...(priority ? PRIORITY_ATTRS : null)}`.
  */
 export const PRIORITY_ATTRS = { fetchpriority: "high" } as Record<string, string>;
+/** In-view tiles that are not the LCP image. Low keeps them off the LCP bandwidth. */
+export const LOW_PRIORITY_ATTRS = { fetchpriority: "low" } as Record<string, string>;
 
 /**
  * One "Pause motion" mechanism for the whole page (WCAG 2.2.2). It sets data-motion="paused" on the
