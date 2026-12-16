@@ -33,6 +33,7 @@ const FOOTER_INDUSTRIES = [
   { href: "/saas-rebranding", label: "SaaS rebranding" },
   { href: "/branding-agency-austin", label: "Austin branding agency" },
   { href: "/hospitality-branding", label: "Hospitality branding" },
+  { href: "/coffee-shop-branding", label: "Coffee shop branding" },
   { href: "/wellness-branding", label: "Wellness branding" },
   { href: "/cpg-branding", label: "CPG branding" },
 ] as const;

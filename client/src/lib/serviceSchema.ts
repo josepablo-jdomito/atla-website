@@ -185,6 +185,35 @@ export const INDUSTRY_SERVICE_PAGES = {
       },
     ],
   },
+  coffee: {
+    path: "/coffee-shop-branding",
+    metaTitle: "Coffee Shop Branding Agency",
+    name: "Coffee shop branding for the café and the bag",
+    description:
+      "Atla is a coffee shop branding agency for cafés and roasters. See the work for Pax & Beneficia and Baristio.",
+    faqItems: [
+      {
+        question: "What does coffee shop branding cover?",
+        answer:
+          "On the coffee projects published here, it is the identity and the places that identity has to go. For Pax & Beneficia that is the logo and its animation, an icon, iconography, a pattern, the type system, the coffee bag, a box, labels, labels for the syrup bottles, and linocut illustrations on cups, totes, cans and shop windows. For Baristio it is brand identity, packaging and motion: a wordmark and a system that moves between packaging, space and experience.",
+      },
+      {
+        question: "Do you brand roasters, or only cafés?",
+        answer:
+          "Both, when the roaster and the café are one company. Pax & Beneficia is a coffee roaster and café group, and it sells roasted coffee and handcrafted syrups online and over the counter. Baristio was designed to feel more than a café, and the identity covers packaging as well as the space.",
+      },
+      {
+        question: "Can you rebrand a coffee company that already has shops?",
+        answer:
+          "Yes. Pax & Beneficia opened in Las Colinas in 2019. It is a coffee roaster and café group from Dallas-Fort Worth, and it came to Atla to bring the brand up to the mission. The identity had to work as a system because new locations kept opening. The case study is a rebrand.",
+      },
+      {
+        question: "Is coffee shop branding the same as hospitality branding?",
+        answer:
+          "A café shares the guest and the room with hospitality, and Baristio is listed with that work. Coffee also has a product that leaves the shop. On Pax & Beneficia that product is the bag, the syrup labels, the cups and the shop windows. Hotels, restaurants and travel brands are on the hospitality branding page.",
+      },
+    ],
+  },
   saas: {
     path: "/saas-branding",
     name: "SaaS branding that does not look like everyone else's",
@@ -276,7 +305,7 @@ export const INDUSTRY_SERVICE_PAGES = {
       },
     ],
   },
-} satisfies Record<string, ServiceSchemaInput & { faqItems: ServiceFaqItem[] }>;
+} satisfies Record<string, ServiceSchemaInput & { faqItems: ServiceFaqItem[]; metaTitle?: string }>;
 
 /** Prerendered JSON-LD by route, for script/build.ts. */
 export function industryServiceSchemaForPath(pathname: string) {

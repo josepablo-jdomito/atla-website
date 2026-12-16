@@ -25,6 +25,7 @@ const pages: AppPages = {
   AtlaHospitality: lazy(() => import("@/pages/AtlaHospitality")),
   AtlaHospitalityBranding: lazy(() => import("@/pages/AtlaHospitalityBranding")),
   AtlaCpgBranding: lazy(() => import("@/pages/AtlaCpgBranding")),
+  AtlaCoffeeShopBranding: lazy(() => import("@/pages/AtlaCoffeeShopBranding")),
   AtlaWellnessBranding: lazy(() => import("@/pages/AtlaWellnessBranding")),
   AtlaSaasBranding: lazy(() => import("@/pages/AtlaSaasBranding")),
   AtlaSaasRebranding: lazy(() => import("@/pages/AtlaSaasRebranding")),
