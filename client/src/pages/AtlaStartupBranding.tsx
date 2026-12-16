@@ -30,6 +30,49 @@ export default function AtlaStartupBranding() {
         cta={<LongformAction href="/brief">Start a project →</LongformAction>}
       />
 
+      <LongformSection title="What to weigh before you hire">
+        <LongformParagraph>
+          If you are choosing a studio, weigh the timing, the scope, the team and the work you can already read.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>When the timing is wrong.</strong> Before product-market fit. If you are still working out who the
+          customer is, the positioning will move, and a brand built on it will move too.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>When the window is open.</strong> After product-market fit and before scale. You know who you are for.
+          You are about to spend on hires, sales and marketing, and every one of those investments will either amplify a
+          strong brand or multiply a weak one. In practice, that window often lines up with the move from seed to Series
+          A, or from Series A to B.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>What a startup rebrand includes.</strong> Brand strategy and positioning, a visual identity system, a
+          website, and investor and sales materials, built as one system.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>Diagnosis first.</strong> Not every startup needs all of it. Before we rebuild anything, we find
+          out what is broken. Sometimes the logo is fine and the problem is the messaging, or the website, or
+          inconsistency across channels. The diagnosis tells you where the money pays back first.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>Who does the work.</strong> The team is senior and small. The people in the kickoff are the people
+          doing the work, with no account-manager relay between you and the designers. We present two or three
+          strategically grounded options with a recommendation, not endless concept rounds.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>Work you can read.</strong>{" "}
+          <a href="/projects/anything-ai" className="longform-link">
+            Anything AI
+          </a>
+          , first called Create, is an AI app builder that came to Atla with a launch date and a brand to rebuild before
+          it. The brand became typographic and stayed free of the glow and gradients the category leans on.{" "}
+          <a href="/projects/pathize-health" className="longform-link">
+            Pathize Health
+          </a>{" "}
+          came on a referral. We built the brand identity, the brand strategy, and pages for the website.
+        </LongformParagraph>
+        <LongformAction href="/brief">Start a project →</LongformAction>
+      </LongformSection>
+
       <LongformSection title="When to rebrand: before or after the round">
         <LongformParagraph>The timing depends on the business, not on how you feel about the logo.</LongformParagraph>
         <LongformParagraph>
