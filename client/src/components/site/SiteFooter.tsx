@@ -34,6 +34,8 @@ const FOOTER_INDUSTRIES = [
   { href: "/branding-agency-austin", label: "Austin branding agency" },
   { href: "/hospitality-branding", label: "Hospitality branding" },
   { href: "/coffee-shop-branding", label: "Coffee shop branding" },
+  { href: "/restaurant-branding-austin", label: "Restaurant branding in Austin" },
+  { href: "/beverage-branding", label: "Beverage branding" },
   { href: "/wellness-branding", label: "Wellness branding" },
   { href: "/cpg-branding", label: "CPG branding" },
 ] as const;

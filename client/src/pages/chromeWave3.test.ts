@@ -71,6 +71,8 @@ describe("The footer: JP's Figma on paper (2026-11-06)", () => {
       "/branding-agency-austin",
       "/hospitality-branding",
       "/coffee-shop-branding",
+      "/restaurant-branding-austin",
+      "/beverage-branding",
       "/wellness-branding",
       "/cpg-branding",
     ]);

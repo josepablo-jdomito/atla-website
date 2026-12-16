@@ -214,6 +214,63 @@ export const INDUSTRY_SERVICE_PAGES = {
       },
     ],
   },
+  restaurant: {
+    path: "/restaurant-branding-austin",
+    metaTitle: "Restaurant Branding Agency Austin",
+    name: "Restaurant branding for a dinner that has to live under a bigger name",
+    description:
+      "Atla is a restaurant branding agency working from Austin. See Rústico, an open-fire dinner at Acre in San José del Cabo.",
+    faqItems: [
+      {
+        question: "Where is the dinner?",
+        answer: `Rústico is an open-fire dinner at Acre, a resort and farm in San José del Cabo. The project page lists Hospitality & Travel, brand identity and a website, Mexico, 2026. ${AUSTIN_BASED}`,
+      },
+      {
+        question: "What did Rústico have to do beside Acre's restaurant?",
+        answer:
+          "Acre already had a brand and a family under it: a bar, the restaurant, weddings, treehouses. Rústico had to read as Acre's, the baby brother of a bigger restaurant to come, without competing with the reputation next door. The page says a place like that cannot out-shout its setting. It has to disappear into it. Acre's restaurant holds a Michelin Green Star, and the page says Atla wrote Acre's brand architecture and brand book.",
+      },
+      {
+        question: "What did the Rústico identity include?",
+        answer:
+          'Brand strategy and essence, the identity system and a brand book: primary and secondary logotypes, the "by Acre" lockup, color, Maison Neue with Caslon Ionic, a set of stamps, headline frames cut like flame, photography rules and social templates. Logo files and graphic elements were ready for the sign Cam Watt needed right away. Paolo Vincenti, co-owner, wrote: "We consider this approved."',
+      },
+      {
+        question: "Where are Alma Brava and Tequila Unido?",
+        answer:
+          "Alma Brava is a mezcal from San Luis Potosí that began life as Xantolo. Tequila Unido is a tequila built alone by Carlos Alvarado, a Texan with roots in Jalisco. Both are on the beverage branding page.",
+      },
+    ],
+  },
+  beverage: {
+    path: "/beverage-branding",
+    metaTitle: "Beverage Branding Agency",
+    name: "Beverage branding for a bottle that arrived in a costume",
+    description:
+      "Atla is a beverage branding agency for spirits. See the work for Tequila Unido and Alma Brava.",
+    faqItems: [
+      {
+        question: "Which drinks does this page cover?",
+        answer:
+          "Alma Brava, a mezcal from San Luis Potosí that began life as Xantolo, and Tequila Unido, a tequila built alone by Carlos Alvarado, a Texan with roots in Jalisco.",
+      },
+      {
+        question: "Why did Alma Brava change its name?",
+        answer:
+          "The old brand dressed the mezcal in the Day of the Dead the way a movie would. Anything tied to the Day of the Dead or a national holiday would keep the brand inside the costume. The name became Alma Brava, brave soul. The producer had asked for a complete renewal: a name, an identity and a seal. The work was made between 2020 and 2021. The Dieline and Packaging of the World both selected it in 2021, and the name was registered as a trademark the following year.",
+      },
+      {
+        question: "Did Tequila Unido keep its name?",
+        answer:
+          'Yes. Carlos Alvarado came with a symbol, a bottle and a blue label, and the brand had to be clarified and kept. He registered the name, partnered with a family distillery in Arandas founded in 1915, and carried samples by bus to Dallas distributors. His brief said: "unido is how you order it."',
+      },
+      {
+        question: "Where is the restaurant work?",
+        answer:
+          "Rústico, an open-fire dinner at Acre in San José del Cabo, is on the restaurant branding page. Coffee shops and roasters are on the coffee shop branding page. Packaging for Ando, Bovi Health, Oxylife and Tequila Unido is also on the CPG branding page.",
+      },
+    ],
+  },
   saas: {
     path: "/saas-branding",
     name: "SaaS branding that does not look like everyone else's",
