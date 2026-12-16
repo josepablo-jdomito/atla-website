@@ -19,6 +19,8 @@ import AtlaHospitality from "./pages/AtlaHospitality";
 import AtlaHospitalityBranding from "./pages/AtlaHospitalityBranding";
 import AtlaCpgBranding from "./pages/AtlaCpgBranding";
 import AtlaCoffeeShopBranding from "./pages/AtlaCoffeeShopBranding";
+import AtlaRestaurantBrandingAustin from "./pages/AtlaRestaurantBrandingAustin";
+import AtlaBeverageBranding from "./pages/AtlaBeverageBranding";
 import AtlaWellnessBranding from "./pages/AtlaWellnessBranding";
 import AtlaSaasBranding from "./pages/AtlaSaasBranding";
 import AtlaSaasRebranding from "./pages/AtlaSaasRebranding";
@@ -125,6 +127,8 @@ export function renderPrerenderedRoute(
         AtlaHospitalityBranding,
         AtlaCpgBranding,
         AtlaCoffeeShopBranding,
+        AtlaRestaurantBrandingAustin,
+        AtlaBeverageBranding,
         AtlaWellnessBranding,
         AtlaSaasBranding,
         AtlaSaasRebranding,

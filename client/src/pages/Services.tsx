@@ -24,6 +24,8 @@ const COVER_WIDTHS = [480, 720, 960, 1280];
 const INDUSTRY_LINKS = [
   { href: "/hospitality-branding", label: "Hospitality branding" },
   { href: "/coffee-shop-branding", label: "Coffee shop branding" },
+  { href: "/restaurant-branding-austin", label: "Restaurant branding in Austin" },
+  { href: "/beverage-branding", label: "Beverage branding" },
   { href: "/cpg-branding", label: "CPG branding" },
   { href: "/wellness-branding", label: "Wellness branding" },
   { href: "/saas-branding", label: "SaaS branding" },
