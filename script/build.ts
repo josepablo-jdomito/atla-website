@@ -701,8 +701,8 @@ async function prerenderRoutes() {
     },
     {
       pathname: "/cpg-branding",
-      title: formatMetaTitle("CPG Branding and Packaging Agency", "Consumer Goods"),
-      description: "Brand identity and packaging design for CPG companies launching or repositioning products. Strategy-led systems that perform on shelf and screen.",
+      title: formatMetaTitle("CPG Branding Agency for Packaging and Identity", "Atla"),
+      description: "Atla is a CPG branding agency for product brands: strategy, identity and packaging for Ando, Bovi Health, Oxylife and Tequila Unido.",
       image: workFeaturedImage,
       includeInSitemap: true,
       structuredData: industryServiceSchemaForPath("/cpg-branding"),

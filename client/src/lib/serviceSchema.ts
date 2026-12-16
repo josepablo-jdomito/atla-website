@@ -129,10 +129,19 @@ export const INDUSTRY_SERVICE_PAGES = {
   },
   cpg: {
     path: "/cpg-branding",
-    name: "CPG branding and packaging for the shelf and the screen",
+    name: "CPG branding agency for products that get picked off the shelf",
     description:
-      "Brand strategy, identity, packaging design and launch assets for consumer packaged goods companies.",
+      "Atla is a CPG branding agency for product brands: strategy, identity and packaging for Ando, Bovi Health, Oxylife and Tequila Unido.",
     faqItems: [
+      {
+        question: "What does a CPG branding agency do?",
+        answer:
+          "It decides how a product brand is positioned and then designs the identity, the packaging and the launch assets so the product is recognized on the shelf and on screen.",
+      },
+      {
+        question: "Which CPG brands has Atla worked with?",
+        answer: "Ando, Bovi Health, Oxylife and Tequila Unido, among others.",
+      },
       {
         question: "Do you handle structural packaging design?",
         answer:
@@ -141,11 +150,6 @@ export const INDUSTRY_SERVICE_PAGES = {
       {
         question: "Can you work with existing manufacturer specs?",
         answer: "Yes. We design inside the substrate, print method and dieline your manufacturer gives us.",
-      },
-      {
-        question: "What about Amazon and DTC listing design?",
-        answer:
-          "Included. Photography direction, A+ content layouts and storefront templates are part of the launch assets.",
       },
       {
         question: "How do you handle line extensions?",

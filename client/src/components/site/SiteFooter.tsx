@@ -17,11 +17,19 @@ export const SITE_CITIES = [
 
 /**
  * Industry landings, between Atla and Socials. SaaS first (Carolina, 2026-11-30).
+ * The seven verticals Google had not indexed follow Startup branding (JP, 2026-12-16).
  * /audit uses the slim footer, so this column is absent there.
  */
 const FOOTER_INDUSTRIES = [
   { href: "/saas-branding", label: "SaaS branding" },
   { href: "/startup-branding", label: "Startup branding" },
+  { href: "/b2b-saas-branding", label: "B2B SaaS branding" },
+  { href: "/ai-startup-branding", label: "AI startup branding" },
+  { href: "/fintech-branding", label: "Fintech branding" },
+  { href: "/healthtech-branding", label: "Healthtech branding" },
+  { href: "/devtools-branding", label: "Developer tools branding" },
+  { href: "/climate-tech-branding", label: "Climate tech branding" },
+  { href: "/cybersecurity-branding", label: "Cybersecurity branding" },
   { href: "/saas-rebranding", label: "SaaS rebranding" },
   { href: "/branding-agency-austin", label: "Austin branding agency" },
   { href: "/hospitality-branding", label: "Hospitality branding" },

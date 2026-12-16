@@ -67,17 +67,27 @@ export function AtlaLongformLayout({
 export function LongformHero({
   h1,
   eyebrow,
+  updated,
   paragraphs,
   cta,
 }: {
   h1: string;
   eyebrow?: string;
+  /** Visible updated line, grouped with the eyebrow so it does not open a new intro gap. */
+  updated?: string;
   paragraphs: ReactNode[];
   cta?: ReactNode;
 }) {
   return (
     <header className="page-intro longform-intro">
-      {eyebrow ? <p className="site-label">{eyebrow}</p> : null}
+      {updated ? (
+        <div className="longform-intro__meta">
+          {eyebrow ? <p className="site-label">{eyebrow}</p> : null}
+          <p className="site-label">{updated}</p>
+        </div>
+      ) : eyebrow ? (
+        <p className="site-label">{eyebrow}</p>
+      ) : null}
       <h1 className="page-intro__title">{h1}</h1>
       <div className="longform-intro__body">
         {paragraphs.map((paragraph, index) => (
