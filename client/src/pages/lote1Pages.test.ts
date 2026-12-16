@@ -98,6 +98,21 @@ function hrefs() {
   return Array.from(container.querySelectorAll("main a[href]")).map((anchor) => anchor.getAttribute("href") ?? "");
 }
 
+function sectionByTitle(title: string) {
+  const heading = Array.from(container.querySelectorAll("h2")).find((node) => node.textContent === title);
+  const section = heading?.parentElement;
+  if (!section) throw new Error(`Missing section: ${title}`);
+  return section;
+}
+
+function sectionText(title: string) {
+  return sectionByTitle(title).textContent ?? "";
+}
+
+function sectionHrefs(title: string) {
+  return Array.from(sectionByTitle(title).querySelectorAll("a[href]")).map((anchor) => anchor.getAttribute("href") ?? "");
+}
+
 describe("lote 1 pages", () => {
   it("publishes exactly these twelve paths", () => {
     expect(PAGES.map(([pathname]) => pathname)).toEqual([
@@ -185,6 +200,47 @@ describe("lote 1 pages", () => {
         });
       }
     }
+  });
+
+  it("keeps a choosing section on startup and saas branding, and the startup agency sentence", () => {
+    render(AtlaStartupBranding, "/startup-branding");
+    expect(container.textContent).toContain("Atla is a startup branding agency");
+    const startup = sectionText("What to weigh before you hire");
+    expect(startup).toContain("Before product-market fit");
+    expect(startup).toContain("After product-market fit and before scale");
+    expect(startup).toContain("Brand strategy and positioning, a visual identity system, a website, and investor and sales materials");
+    expect(startup).toContain("Not every startup needs all of it");
+    expect(startup).toContain("The diagnosis tells you where the money pays back first");
+    expect(startup).toContain("The team is senior and small");
+    expect(startup).toContain("The people in the kickoff are the people doing the work");
+    expect(startup).toContain("two or three strategically grounded options with a recommendation");
+    expect(startup).toContain("Anything AI");
+    expect(sectionHrefs("What to weigh before you hire")).toContain("/brief");
+    expect(container.querySelector("h1")?.textContent).toBe(
+      "Startup branding for companies about to raise, or just done",
+    );
+    expect(document.title).toBe("Startup Branding Agency for Funded Startups | Atla");
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("index,follow");
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toMatch(/\/startup-branding$/);
+
+    act(() => root.unmount());
+    root = createRoot(container);
+    render(AtlaSaasBranding, "/saas-branding");
+    const saas = sectionText("What a software team should weigh");
+    expect(saas).toContain("In the product, the sales cycle, the investor deck, and search");
+    expect(saas).toContain(
+      "Strategy and positioning, one visual system for product and marketing, a website, and sales and investor materials",
+    );
+    expect(saas).toContain("Strategy first");
+    expect(saas).toContain("The team is senior, with no relay");
+    expect(saas).toContain("built for the next stage");
+    expect(saas).toContain("Anything AI");
+    expect(saas).toContain("Pathize Health");
+    expect(sectionHrefs("What a software team should weigh")).toContain("/brief");
+    expect(container.querySelector("h1")?.textContent).toBe("SaaS branding that does not look like everyone else's");
+    expect(document.title).toBe("SaaS Branding Agency for Software Companies | Atla");
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("index,follow");
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toMatch(/\/saas-branding$/);
   });
 
   it("corrects Anything and Pathize on startup branding and lists the verticals", () => {
