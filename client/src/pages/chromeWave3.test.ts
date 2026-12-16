@@ -70,6 +70,7 @@ describe("The footer: JP's Figma on paper (2026-11-06)", () => {
       "/saas-rebranding",
       "/branding-agency-austin",
       "/hospitality-branding",
+      "/coffee-shop-branding",
       "/wellness-branding",
       "/cpg-branding",
     ]);

@@ -34,6 +34,7 @@ type AppRouterProps = {
   AtlaHospitality: RouteComponent;
   AtlaHospitalityBranding: RouteComponent;
   AtlaCpgBranding: RouteComponent;
+  AtlaCoffeeShopBranding: RouteComponent;
   AtlaWellnessBranding: RouteComponent;
   AtlaSaasBranding: RouteComponent;
   AtlaSaasRebranding: RouteComponent;
@@ -71,6 +72,7 @@ export function AppRouter({
   AtlaHospitality,
   AtlaHospitalityBranding,
   AtlaCpgBranding,
+  AtlaCoffeeShopBranding,
   AtlaWellnessBranding,
   AtlaSaasBranding,
   AtlaSaasRebranding,
@@ -103,6 +105,7 @@ export function AppRouter({
       <Route path="/hospitality" component={AtlaHospitality} />
       <Route path="/hospitality-branding" component={AtlaHospitalityBranding} />
       <Route path="/cpg-branding" component={AtlaCpgBranding} />
+      <Route path="/coffee-shop-branding" component={AtlaCoffeeShopBranding} />
       <Route path="/wellness-branding" component={AtlaWellnessBranding} />
       <Route path="/saas-branding" component={AtlaSaasBranding} />
       <Route path="/saas-rebranding" component={AtlaSaasRebranding} />

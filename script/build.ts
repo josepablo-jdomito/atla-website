@@ -18,7 +18,7 @@ import { fetchProjectsFromSanity } from "../server/sanity/projectService.ts";
 import { buildArticleBreadcrumb, buildBlogPostingSchema } from "../client/src/lib/journalSeo.ts";
 import { buildProjectPageView, buildProjectSeoHead, frameImage, projectFirstFrame } from "../client/src/lib/projectPage.ts";
 import { formatJournalMetaTitle, toAbsoluteUrl } from "../client/src/lib/seoSchema.ts";
-import { industryServiceSchemaForPath } from "../client/src/lib/serviceSchema.ts";
+import { INDUSTRY_SERVICE_PAGES, industryServiceSchemaForPath } from "../client/src/lib/serviceSchema.ts";
 import { LOTE_PAGES } from "../client/src/content/lote1Pages.ts";
 import { buildServicesStructuredData } from "../client/src/lib/sitePageSchema.ts";
 import { siteCopy } from "../client/src/content/siteCopy.ts";
@@ -467,6 +467,7 @@ function routePageModule(pathname: string) {
     "/services": "Services",
     "/hospitality-branding": "AtlaHospitalityBranding",
     "/cpg-branding": "AtlaCpgBranding",
+    "/coffee-shop-branding": "AtlaCoffeeShopBranding",
     "/wellness-branding": "AtlaWellnessBranding",
     "/saas-branding": "AtlaSaasBranding",
     "/saas-rebranding": "AtlaSaasRebranding",
@@ -706,6 +707,14 @@ async function prerenderRoutes() {
       image: workFeaturedImage,
       includeInSitemap: true,
       structuredData: industryServiceSchemaForPath("/cpg-branding"),
+    },
+    {
+      pathname: "/coffee-shop-branding",
+      title: formatMetaTitle(INDUSTRY_SERVICE_PAGES.coffee.metaTitle ?? "", "Atla"),
+      description: INDUSTRY_SERVICE_PAGES.coffee.description,
+      image: workFeaturedImage,
+      includeInSitemap: true,
+      structuredData: industryServiceSchemaForPath("/coffee-shop-branding"),
     },
     {
       pathname: "/wellness-branding",

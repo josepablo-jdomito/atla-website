@@ -23,6 +23,7 @@ const COVER_WIDTHS = [480, 720, 960, 1280];
 /** The industry pages, linked from /services so each is two clicks from home. Anchors are the page names. */
 const INDUSTRY_LINKS = [
   { href: "/hospitality-branding", label: "Hospitality branding" },
+  { href: "/coffee-shop-branding", label: "Coffee shop branding" },
   { href: "/cpg-branding", label: "CPG branding" },
   { href: "/wellness-branding", label: "Wellness branding" },
   { href: "/saas-branding", label: "SaaS branding" },
