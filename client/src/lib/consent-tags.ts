@@ -186,14 +186,20 @@ export function trackThirdPartyPageView(path: string, storedConsent: TagConsent 
   window.fbq("track", "PageView");
 }
 
+/** Meta custom events this site sends when one of its forms is delivered. */
+export type MetaFormEvent = "BriefComplete" | "BrandCheckComplete" | "AuditRequest";
+
 /**
- * Meta Lead. eventId is the submission's idempotency key; Meta drops a second
- * event with the same id, which is what makes a retry or a later server-side
- * event safe. No custom data is attached.
+ * Meta custom event for a delivered form on this site. It is never the standard
+ * `Lead`: on the shared pixel, `Lead` means one thing only, a submitted Momentum
+ * waitlist application (/waitlist/apply on start.atla.design, browser plus CAPI).
+ * Sending `Lead` from here too inflated that count with free audits and brand
+ * checks, and the ads that optimise for it learned from the wrong people (KB-412).
+ * eventId is the submission's idempotency key so a retry is dropped. No custom data.
  */
-export function trackMetaLead(eventId: string) {
+export function trackMetaFormEvent(name: MetaFormEvent, eventId: string) {
   if (typeof window === "undefined" || !granted || !metaLoaded || !window.fbq || !eventId) return;
-  window.fbq("track", "Lead", {}, { eventID: eventId });
+  window.fbq("trackCustom", name, {}, { eventID: eventId });
 }
 
 /** Test hook: forget module state. */
