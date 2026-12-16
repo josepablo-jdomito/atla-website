@@ -190,7 +190,7 @@ export const INDUSTRY_SERVICE_PAGES = {
     metaTitle: "Coffee Shop Branding Agency",
     name: "Coffee shop branding for the café and the bag",
     description:
-      "Atla is a coffee shop branding agency for cafés and roasters. See the work for Pax & Beneficia and Baristio.",
+      "Atla is a coffee shop branding agency for cafés and roasters. Coffee branding for the bag and the café. See the work for Pax & Beneficia and Baristio.",
     faqItems: [
       {
         question: "What does coffee shop branding cover?",

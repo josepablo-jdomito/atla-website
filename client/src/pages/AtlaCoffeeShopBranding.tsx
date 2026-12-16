@@ -26,7 +26,7 @@ export default function AtlaCoffeeShopBranding() {
         h1={SERVICE_PAGE.name}
         paragraphs={[
           "A coffee brand is judged in two places. The bag gets a glance on a shelf or a thumbnail online. The café gets the visit: the cup, the window, the person who hands it over.",
-          "Atla is a coffee shop branding agency for companies that roast, serve, or both. The coffee work on this site is Pax & Beneficia, a roaster and café group from Dallas-Fort Worth, and Baristio, a café identity from 2025.",
+          "Atla is a coffee shop branding agency for companies that roast, serve, or both. Coffee branding here is the bag and the café. The coffee work on this site is Pax & Beneficia, a roaster and café group from Dallas-Fort Worth, and Baristio, a café identity from 2025.",
         ]}
         cta={
           <LongformAction href="/brief">Start a project</LongformAction>

@@ -84,6 +84,10 @@ describe("/coffee-shop-branding", () => {
     expect(main.querySelector('a[href="/brief"]')).not.toBeNull();
 
     const text = main.textContent ?? "";
+    expect(text).toContain("Coffee branding here is the bag and the café.");
+    expect(text.toLowerCase()).not.toContain("best branding agency");
+    expect(PAGE.description).toContain("Coffee branding for the bag and the café.");
+    expect(PAGE.description.toLowerCase()).not.toContain("best");
     expect(text).toContain("Las Colinas");
     expect(text).toContain("Apercu Mono");
     expect(text).toContain("Prosper & Bond");
@@ -110,7 +114,9 @@ describe("/coffee-shop-branding", () => {
     for (const file of ["client/src/App.tsx", "client/src/AppRouter.tsx", "client/src/PrerenderApp.tsx"]) {
       expect(readFileSync(repo(file), "utf8"), file).toContain("AtlaCoffeeShopBranding");
     }
-    expect(readFileSync(repo("client/src/AppRouter.tsx"), "utf8")).toContain('path="/coffee-shop-branding"');
+    const router = readFileSync(repo("client/src/AppRouter.tsx"), "utf8");
+    expect(router).toContain('path="/coffee-shop-branding"');
+    expect(router).not.toContain('path="/coffee-branding"');
   });
 });
 
