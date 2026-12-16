@@ -1929,11 +1929,37 @@ html[data-consent="open"] .site-explore { display: none; }
   line-height: var(--lh-prose);
   text-wrap: pretty;
 }
+.site-root .longform-intro__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
 .site-root .longform-intro__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
+.site-root .longform-table-wrap {
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.site-root .longform-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+  line-height: var(--lh-body);
+}
+.site-root .longform-table th,
+.site-root .longform-table td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--site-line);
+  text-align: left;
+  vertical-align: top;
+}
+.site-root .longform-table th { font-weight: 600; }
 .site-root .longform-intro__body .longform-text { color: var(--site-muted); }
 .site-root .longform-actions {
   display: flex;

@@ -16,7 +16,7 @@ describe("meta lengths (go-live audit)", () => {
       formatMetaTitle("Hospitality Branding Agency", "Atla"),
       formatMetaTitle("SaaS Branding Agency for Software Companies", "Atla"),
       formatMetaTitle("Brand Strategy for Growing Companies", "Atla"),
-      formatMetaTitle("CPG Branding and Packaging Agency", "Consumer Goods"),
+      formatMetaTitle("CPG Branding Agency for Packaging and Identity", "Atla"),
       formatMetaTitle("How We Work", "Branding Process and Engagement Model"),
     ];
     for (const title of titles) expect(rendered(title).length, title).toBeLessThanOrEqual(60);

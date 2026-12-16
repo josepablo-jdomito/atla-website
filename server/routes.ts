@@ -40,7 +40,7 @@ const LEGACY_REDIRECTS: Array<{ from: string; to: string }> = [
   { from: "/blog/how-to-copy-a-website-design", to: "/journal" },
   { from: "/blog/best-branding-kits-2025", to: "/journal" },
   { from: "/blog/the-bridge-hospitality-branding-case-study", to: "/journal/hospitality-branding-guide" },
-  { from: "/blog/ando-cpg-packaging-case-study", to: "/journal/brand-audit-framework" },
+  { from: "/blog/ando-cpg-packaging-case-study", to: "/projects/ando" },
   { from: "/blog/conscious-care-co-wellness-branding-case-study", to: "/journal/brand-strategy-vs-brand-identity" },
   { from: "/portfolio", to: "/" },
   { from: "/portfolio/", to: "/" },

@@ -60,6 +60,13 @@ describe("The footer: JP's Figma on paper (2026-11-06)", () => {
     expect(Array.from(footer.querySelectorAll('nav[aria-label="Industries"] a')).map((a) => a.getAttribute("href"))).toEqual([
       "/saas-branding",
       "/startup-branding",
+      "/b2b-saas-branding",
+      "/ai-startup-branding",
+      "/fintech-branding",
+      "/healthtech-branding",
+      "/devtools-branding",
+      "/climate-tech-branding",
+      "/cybersecurity-branding",
       "/saas-rebranding",
       "/branding-agency-austin",
       "/hospitality-branding",
