@@ -266,18 +266,118 @@
       "permanent": true
     },
     {
+      "source": "/portfolio/torre-avancer",
+      "destination": "/projects/torre-avancer",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/alma-brava",
+      "destination": "/projects/alma-brava",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/castro-capital",
+      "destination": "/projects/castro-capital",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/shoplatinx",
+      "destination": "/projects/shop-latinx",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/pathize-health",
+      "destination": "/projects/pathize-health",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/munda",
+      "destination": "/projects/munda",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/sexto-abismo",
+      "destination": "/projects/sexto-abismo",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/puppypy",
+      "destination": "/projects/puppypy",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ando",
+      "destination": "/projects/ando",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/oxylife",
+      "destination": "/projects/oxylife",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/tigre-tigre",
+      "destination": "/projects/tigretigre",
+      "permanent": true
+    },
+    {
       "source": "/portfolio/:path*",
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/top-branding-agencies-for-startups",
-      "destination": "/journal/how-to-select-a-branding-agency",
+      "destination": "/startup-branding",
       "permanent": true
     },
     {
       "source": "/best-startup-branding-agencies",
-      "destination": "/journal/how-to-select-a-branding-agency",
+      "destination": "/startup-branding",
+      "permanent": true
+    },
+    {
+      "source": "/josepablo",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/thebrandingacademy",
+      "destination": "/projects/the-brand-academy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/are-we-sleepwalking-into-success-addiction",
+      "destination": "/journal/success-addiction",
+      "permanent": true
+    },
+    {
+      "source": "/7-proven-rebranding-strategies-that-transformed-major-brands",
+      "destination": "/journal/why-most-startups-rebrand-too-late",
+      "permanent": true
+    },
+    {
+      "source": "/why-rebranding-matters-the-business-impact-of-brand-evolution",
+      "destination": "/journal/why-most-startups-rebrand-too-late",
+      "permanent": true
+    },
+    {
+      "source": "/brand-director-vs-marketing-director",
+      "destination": "/journal/art-direction-vs-graphic-design",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-copy-a-website-design",
+      "destination": "/journal",
       "permanent": true
     },
     {
