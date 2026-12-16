@@ -52,7 +52,7 @@ describe("nothing loads without consent", () => {
     vi.stubEnv("VITE_CLARITY_ID", CLARITY);
     const { tags } = await load();
     tags.trackThirdPartyPageView("/", null);
-    tags.trackMetaLead("evt-1");
+    tags.trackMetaFormEvent("AuditRequest", "evt-1");
     expect(vendorScripts()).toEqual([]);
     expect(window.fbq).toBeUndefined();
     expect(window.clarity).toBeUndefined();
@@ -82,7 +82,7 @@ describe("loaders are no-ops without ids", () => {
     expect(tags.hasThirdPartyTags()).toBe(false);
     ga.setAnalyticsConsent("granted");
     tags.trackThirdPartyPageView("/", "granted");
-    tags.trackMetaLead("evt-2");
+    tags.trackMetaFormEvent("AuditRequest", "evt-2");
     expect(vendorScripts()).toEqual([]);
     expect(window.fbq).toBeUndefined();
     expect(window.clarity).toBeUndefined();
@@ -121,16 +121,28 @@ describe("after the visitor accepts", () => {
     expect(vendorScripts()).toEqual(["https://connect.facebook.net/en_US/fbevents.js"]);
   });
 
-  it("the Lead event carries the event_id and no personal data", async () => {
+  it("a form event carries the event_id and no personal data", async () => {
     vi.stubEnv("VITE_META_PIXEL_ID", META);
     const { tags, ga } = await load();
     ga.setAnalyticsConsent("granted");
-    tags.trackMetaLead("brief-key-42");
-    const lead = window.fbq!.queue.find((args) => args[0] === "track" && args[1] === "Lead");
-    expect(lead).toEqual(["track", "Lead", {}, { eventID: "brief-key-42" }]);
+    tags.trackMetaFormEvent("BriefComplete", "brief-key-42");
+    const ev = window.fbq!.queue.find((args) => args[0] === "trackCustom" && args[1] === "BriefComplete");
+    expect(ev).toEqual(["trackCustom", "BriefComplete", {}, { eventID: "brief-key-42" }]);
   });
 
-  it("brief completion sends generate_lead and Lead with the brief's idempotency key and nothing typed", async () => {
+  it("no form on this site sends Meta's standard Lead (reserved for the waitlist, KB-412)", async () => {
+    vi.stubEnv("VITE_META_PIXEL_ID", META);
+    const { ga } = await load();
+    ga.setAnalyticsConsent("granted");
+    ga.trackBriefComplete("a1");
+    ga.trackBrandCheckComplete("b2");
+    ga.trackAuditComplete("c3");
+    expect(window.fbq!.queue.some((args) => args[1] === "Lead")).toBe(false);
+    const custom = window.fbq!.queue.filter((args) => args[0] === "trackCustom").map((args) => `${args[1]}:${(args[3] as { eventID: string }).eventID}`);
+    expect(custom).toEqual(["BriefComplete:a1", "BrandCheckComplete:b2", "AuditRequest:c3"]);
+  });
+
+  it("brief completion sends generate_lead and BriefComplete with the brief's idempotency key and nothing typed", async () => {
     vi.stubEnv("VITE_META_PIXEL_ID", META);
     const { ga } = await load();
     ga.setAnalyticsConsent("granted");
@@ -141,12 +153,12 @@ describe("after the visitor accepts", () => {
     expect(params.form).toBe("brief");
     expect(params.event_id).toBe("3f2b8c1e-5d4a-4c7e-9a10-0b6f2d7e8a91");
     expect(Object.keys(params).sort()).toEqual(["event_id", "form", "page_location", "page_path"]);
-    const lead = window.fbq!.queue.find((args) => args[1] === "Lead");
-    expect(lead).toEqual(["track", "Lead", {}, { eventID: "3f2b8c1e-5d4a-4c7e-9a10-0b6f2d7e8a91" }]);
+    const lead = window.fbq!.queue.find((args) => args[1] === "BriefComplete");
+    expect(lead).toEqual(["trackCustom", "BriefComplete", {}, { eventID: "3f2b8c1e-5d4a-4c7e-9a10-0b6f2d7e8a91" }]);
     expect(JSON.stringify([params, lead])).not.toMatch(/@|email|message/i);
   });
 
-  it("without consent, brief completion sends no Meta Lead", async () => {
+  it("without consent, brief completion sends no Meta event", async () => {
     vi.stubEnv("VITE_META_PIXEL_ID", META);
     const { ga } = await load();
     ga.trackBriefComplete("3f2b8c1e-5d4a-4c7e-9a10-0b6f2d7e8a91");
@@ -166,7 +178,7 @@ describe("withdrawal", () => {
     expect(vendorScripts()).toEqual([]);
     expect(window.fbq).toBeUndefined();
     expect(window.clarity).toBeUndefined();
-    tags.trackMetaLead("late");
+    tags.trackMetaFormEvent("AuditRequest", "late");
     tags.trackThirdPartyPageView("/after", "denied");
     expect(window.fbq).toBeUndefined();
     expect(window.localStorage.getItem("atla-analytics-consent")).toBe("denied");

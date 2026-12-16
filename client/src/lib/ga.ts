@@ -18,7 +18,7 @@
  * receives everything without a second migration.
  */
 
-import { applyThirdPartyConsent, clearAnalyticsCookies, trackMetaLead, trackThirdPartyPageView } from "@/lib/consent-tags";
+import { applyThirdPartyConsent, clearAnalyticsCookies, trackMetaFormEvent, trackThirdPartyPageView } from "@/lib/consent-tags";
 
 export const GA4_MEASUREMENT_ID = "G-X4ZD7PGXE3";
 
@@ -205,30 +205,30 @@ export const trackBarSearch = (kind: "results" | "brief", closest: boolean) =>
 export const trackBriefStart = (seeded: boolean) => siteEvent({ name: "brief_start", params: { seeded } });
 /**
  * The brief was delivered. `submissionId` is the brief's idempotency key (shared/brief.ts); it is
- * the event_id on GA4's recommended generate_lead and on Meta's Lead, which is what lets Meta
- * deduplicate a retry. It is a random id, never anything the visitor typed.
+ * the event_id on GA4's recommended generate_lead and on Meta's BriefComplete, which is what lets Meta
+ * deduplicate a retry. Never Meta's Lead: that event is reserved for the waitlist application (KB-412). It is a random id, never anything the visitor typed.
  */
 export const trackBriefComplete = (submissionId?: string) => {
   siteEvent({ name: "brief_complete", params: {} });
   if (!submissionId) return;
   siteEvent({ name: "generate_lead", params: { form: "brief", event_id: submissionId } });
-  trackMetaLead(submissionId);
+  trackMetaFormEvent("BriefComplete", submissionId);
 };
 export const trackCalendlyClick = () => siteEvent({ name: "calendly_click", params: {} });
 /**
  * The brand check was delivered. Same rule as the brief: the idempotency key is the event_id on
- * GA4's generate_lead and on Meta's Lead, and nothing the visitor typed or chose rides along.
+ * GA4's generate_lead and on Meta's BrandCheckComplete, and nothing the visitor typed or chose rides along.
  */
 export const trackBrandCheckComplete = (submissionId: string) => {
   if (!submissionId) return;
   siteEvent({ name: "generate_lead", params: { form: "brand_check", event_id: submissionId } });
-  trackMetaLead(submissionId);
+  trackMetaFormEvent("BrandCheckComplete", submissionId);
 };
 /** The free audit request was delivered. Same rule as the brand check: only the idempotency key rides along. */
 export const trackAuditComplete = (submissionId: string) => {
   if (!submissionId) return;
   siteEvent({ name: "generate_lead", params: { form: "audit", event_id: submissionId } });
-  trackMetaLead(submissionId);
+  trackMetaFormEvent("AuditRequest", submissionId);
 };
 /** The audit funnel: the page showed, the visitor touched the first field, a submit failed. Nothing the visitor typed. */
 export const trackAuditView = () => siteEvent({ name: "audit_view", params: {} });
