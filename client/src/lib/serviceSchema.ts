@@ -219,16 +219,16 @@ export const INDUSTRY_SERVICE_PAGES = {
     metaTitle: "Restaurant Branding Agency Austin",
     name: "Restaurant branding for a dinner that has to live under a bigger name",
     description:
-      "Atla is a restaurant branding agency working from Austin. See Rústico, an open-fire dinner at Acre in San José del Cabo.",
+      "Atla is a restaurant branding agency working from Austin. See Rústico in San José del Cabo and TigreTigre in San Luis Potosí.",
     faqItems: [
       {
-        question: "Where is the dinner?",
-        answer: `Rústico is an open-fire dinner at Acre, a resort and farm in San José del Cabo. The project page lists Hospitality & Travel, brand identity and a website, Mexico, 2026. ${AUSTIN_BASED}`,
+        question: "Where are the restaurants?",
+        answer: `Rústico is an open-fire dinner at Acre, a resort and farm in San José del Cabo. TigreTigre is a sushi and sake restaurant on Avenida Chapultepec in San Luis Potosí. ${AUSTIN_BASED}`,
       },
       {
         question: "What did Rústico have to do beside Acre's restaurant?",
         answer:
-          "Acre already had a brand and a family under it: a bar, the restaurant, weddings, treehouses. Rústico had to read as Acre's, the baby brother of a bigger restaurant to come, without competing with the reputation next door. The page says a place like that cannot out-shout its setting. It has to disappear into it. Acre's restaurant holds a Michelin Green Star, and the page says Atla wrote Acre's brand architecture and brand book.",
+          "Acre already had a brand and a family under it: a bar, the restaurant, weddings, treehouses. Rústico had to read as Acre's, the baby brother of a bigger restaurant to come, without competing with the reputation next door. A place like that cannot out-shout its setting. It has to disappear into it. Acre's restaurant holds a Michelin Green Star. We wrote Acre's brand architecture and brand book.",
       },
       {
         question: "What did the Rústico identity include?",
@@ -267,7 +267,7 @@ export const INDUSTRY_SERVICE_PAGES = {
       {
         question: "Where is the restaurant work?",
         answer:
-          "Rústico, an open-fire dinner at Acre in San José del Cabo, is on the restaurant branding page. Coffee shops and roasters are on the coffee shop branding page. Packaging for Ando, Bovi Health, Oxylife and Tequila Unido is also on the CPG branding page.",
+          "Rústico, an open-fire dinner at Acre in San José del Cabo, and TigreTigre, a sushi and sake restaurant on Avenida Chapultepec in San Luis Potosí, are on the restaurant branding page. Coffee shops and roasters are on the coffee shop branding page. Packaging for Ando, Bovi Health, Oxylife and Tequila Unido is also on the CPG branding page.",
       },
     ],
   },

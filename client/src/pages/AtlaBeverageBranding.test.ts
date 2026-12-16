@@ -97,7 +97,8 @@ describe("/beverage-branding", () => {
     expect(text).toContain("sombrero");
     expect(text).toContain("brave soul");
     expect(text).toContain("Packaging of the World");
-    expect(text).not.toMatch(/Austin, TX|increased|%/);
+    expect(text).toContain("2020 and 2021");
+    expect(text).not.toMatch(/project page|dates the case|Austin, TX|increased|%/);
 
     const questions = Array.from(main.querySelectorAll(".longform-faq h3")).map((node) => node.textContent);
     expect(questions).toEqual(PAGE.faqItems.map((item) => item.question));

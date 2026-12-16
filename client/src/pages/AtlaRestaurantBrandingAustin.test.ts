@@ -77,25 +77,30 @@ describe("/restaurant-branding-austin", () => {
       "The brief came with the season",
       "Read as Acre's, and disappear into the field",
       "What was ready for the sign",
-      "Questions about this dinner",
+      "Casual on Tuesday, formal on Saturday",
+      "Questions about the restaurants",
       "Working from Austin",
-      "Tell us about the dinner",
+      "Tell us about the restaurant",
     ]);
     expect(headings.join(" ")).not.toMatch(/usually ask us for|Selected |Why .* hire|at a glance|Related reads/);
 
     expect(main.querySelector('a[href="/projects/rustico"]')).not.toBeNull();
+    expect(main.querySelector('a[href="/projects/tigretigre"]')).not.toBeNull();
     expect(main.querySelector('a[href="/beverage-branding"]')).not.toBeNull();
     expect(main.querySelector('a[href="/branding-agency-austin"]')).not.toBeNull();
     expect(main.querySelector('a[href="/brief"]')).not.toBeNull();
 
     const text = main.textContent ?? "";
     expect(text).toContain("San José del Cabo");
+    expect(text).toContain("Avenida Chapultepec");
     expect(text).toContain("Cam Watt");
     expect(text).toContain("Forevs");
     expect(text).toContain("Paolo Vincenti");
+    expect(text).toContain("Michelin Green Star");
+    expect(text).toContain("double-headed tiger");
     expect(text).toContain(AUSTIN_ADDRESS);
     expect(text).toContain("Alma Brava");
-    expect(text).not.toMatch(/Austin restaurant|restaurants in Austin|increased|award|%/);
+    expect(text).not.toMatch(/project page|listed under|The page says|Austin restaurant|restaurants in Austin|increased|award|%/);
 
     const questions = Array.from(main.querySelectorAll(".longform-faq h3")).map((node) => node.textContent);
     expect(questions).toEqual(PAGE.faqItems.map((item) => item.question));

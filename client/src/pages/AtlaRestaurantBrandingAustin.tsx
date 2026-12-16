@@ -26,8 +26,8 @@ export default function AtlaRestaurantBrandingAustin() {
         eyebrow="Restaurant branding"
         h1={SERVICE_PAGE.name}
         paragraphs={[
-          "Atla is a restaurant branding agency working from Austin. The dinner this page follows is Rústico, an open-fire dinner at Acre, a resort and farm in San José del Cabo.",
-          "Acre already had a restaurant. Rústico had to read as Acre's, the baby brother of a bigger restaurant to come, and it had to disappear into the setting.",
+          "Atla is a restaurant branding agency working from Austin. Rústico is an open-fire dinner at Acre, a resort and farm in San José del Cabo. TigreTigre is a sushi and sake restaurant on Avenida Chapultepec in San Luis Potosí.",
+          "Acre already had a restaurant. Rústico had to read as Acre's, the baby brother of a bigger restaurant to come, and it had to disappear into the setting. TigreTigre had to be casual on a Tuesday and formal on a Saturday, and still read as one place.",
         ]}
         cta={<LongformAction href="/brief">Start a project</LongformAction>}
       />
@@ -40,9 +40,7 @@ export default function AtlaRestaurantBrandingAustin() {
         </LongformParagraph>
         <LongformParagraph>
           His worry was obviousness. "Avoid anything too obvious or predictable. Simple and clear always works for me."
-          The project page includes the line "MICHELIN Green Star, Acre's restaurant." It says Atla wrote
-          Acre's brand architecture and brand book. The case is listed under Hospitality &amp; Travel, with brand
-          identity and a website, Mexico, 2026.
+          Acre's restaurant holds a Michelin Green Star. We wrote Acre's brand architecture and brand book.
         </LongformParagraph>
         <LongformParagraph>
           <a href="/projects/rustico" className="longform-link">
@@ -79,7 +77,36 @@ export default function AtlaRestaurantBrandingAustin() {
         </LongformParagraph>
       </LongformSection>
 
-      <LongformSection title="Questions about this dinner">
+      <LongformSection title="Casual on Tuesday, formal on Saturday">
+        <LongformParagraph>
+          TigreTigre is a sushi and sake restaurant on Avenida Chapultepec in San Luis Potosí. José Pablo and his
+          partners opened it in 2023, and the brand was made before the doors opened. The pitch fits on a sticker:
+          after-office sake and food. Japanese comfort plates made with good ingredients, cocktails and premium sake, a
+          place to land when the day ends.
+        </LongformParagraph>
+        <LongformParagraph>
+          The restaurant is casual on a Tuesday, with ramen and sake, and formal on a Saturday, with author plates. It
+          needed a brand that could be both. The name already repeats itself. The identity had to turn that repetition
+          into a character, so the place would read as one restaurant across both moods.
+        </LongformParagraph>
+        <LongformParagraph>
+          The wordmark mixes a casual type style with a formal one, so the name moves. The icon is a double-headed tiger
+          sharing one eye, the duality and the repetition taken straight from the name. A kanji mark, 虎虎, covers the
+          small places. Stickers carry the voice, with lines like "Sake it off" and "Have a rice day."
+        </LongformParagraph>
+        <LongformParagraph>
+          The logotype and its variants, the double-headed tiger, the kanji mark, color and type. Stationery and cards,
+          stickers and labels, the menu, posters and flyers, a bag and packaging mockup, social templates and the design
+          of the first website. The restaurant is open, with a new menu for 2026.
+        </LongformParagraph>
+        <LongformParagraph>
+          <a href="/projects/tigretigre" className="longform-link">
+            View project: TigreTigre
+          </a>
+        </LongformParagraph>
+      </LongformSection>
+
+      <LongformSection title="Questions about the restaurants">
         {FAQ_ITEMS.map((item) => (
           <LongformFaqItem key={item.question}>
             <LongformSubTitle>{item.question}</LongformSubTitle>
@@ -91,7 +118,7 @@ export default function AtlaRestaurantBrandingAustin() {
       <LongformSection title="Working from Austin">
         <LongformParagraph>
           Atla is based in Austin, Texas, at {AUSTIN_ADDRESS}. The team also works from Mexico City, Barcelona, Lima and
-          Caracas. The dinner is in San José del Cabo. The studio page is{" "}
+          Caracas. Rústico is in San José del Cabo. TigreTigre is in San Luis Potosí. The studio page is{" "}
           <a href="/branding-agency-austin" className="longform-link">
             Austin branding agency
           </a>
@@ -116,8 +143,8 @@ export default function AtlaRestaurantBrandingAustin() {
       </LongformSection>
 
       <LongformCta
-        title="Tell us about the dinner"
-        description="A dinner inside a resort, or a second concept that has to sit beside a name the property already has. Tell us the room, and we will say if we are the right fit."
+        title="Tell us about the restaurant"
+        description="A dinner inside a resort, a room that changes from Tuesday to Saturday, or a second concept beside a name the property already has. Tell us the room, and we will say if we are the right fit."
         actions={[{ href: "/brief", label: "Start a project" }]}
       />
     </AtlaLongformLayout>

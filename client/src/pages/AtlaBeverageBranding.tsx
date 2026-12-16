@@ -25,7 +25,7 @@ export default function AtlaBeverageBranding() {
         eyebrow="Beverage branding"
         h1={SERVICE_PAGE.name}
         paragraphs={[
-          "Atla is a beverage branding agency. The spirits this page follows are Alma Brava and Tequila Unido.",
+          "Atla is a beverage branding agency. The spirits here are Alma Brava and Tequila Unido.",
           "Alma Brava is a mezcal from San Luis Potosí that began life as Xantolo. The old brand dressed it in the Day of the Dead the way a movie would, and the name had to change. Tequila Unido arrived with a symbol, a bottle and a blue label, on a shelf where the blue is everywhere, and the name stayed.",
         ]}
         cta={<LongformAction href="/brief">Start a project</LongformAction>}
@@ -51,9 +51,7 @@ export default function AtlaBeverageBranding() {
           The naming and the verbal identity. A logotype, a monogram and a seal. The brand book. The front and back
           label and the art direction for the bottle, and a product photoshoot. We made it between 2020 and 2021, with
           José Pablo as art director and Andrés Domínguez as creative director. The Dieline and Packaging of the World
-          both selected the work in 2021. The name was registered as a trademark the following year. The project page
-          dates the case 2025 and lists Food &amp; Drink, packaging, brand identity and art direction, Mexico, as a
-          rebrand.
+          both selected the work in 2021. The name was registered as a trademark the following year.
         </LongformParagraph>
         <LongformParagraph>
           <a href="/projects/alma-brava" className="longform-link">
@@ -83,8 +81,7 @@ export default function AtlaBeverageBranding() {
           A moodboard and the brand direction. Labels for Blanco, Reposado, Añejo and Extra Añejo, and the small bottle.
           Brand guidelines with the custom wordmark, symbol, badges, Schoolbook and Latino Gothic, photography direction
           and the Instagram system. A coming-soon page. The case box and the shipper art, ready to print for the
-          distributor. The project page lists Food &amp; Drink, packaging, brand identity and a website, United States
-          &amp; Mexico, 2025, as a rebrand.
+          distributor.
         </LongformParagraph>
         <LongformParagraph>
           <a href="/projects/tequila-unido" className="longform-link">
@@ -104,7 +101,8 @@ export default function AtlaBeverageBranding() {
 
       <LongformSection title="The dinner, the café, and the wider shelf">
         <LongformParagraph>
-          Rústico, the open-fire dinner at Acre in San José del Cabo, is on{" "}
+          Rústico, the open-fire dinner at Acre in San José del Cabo, and TigreTigre, a sushi and sake restaurant on
+          Avenida Chapultepec in San Luis Potosí, are on{" "}
           <a href="/restaurant-branding-austin" className="longform-link">
             restaurant branding in Austin
           </a>
@@ -116,7 +114,7 @@ export default function AtlaBeverageBranding() {
           <a href="/cpg-branding" className="longform-link">
             CPG branding
           </a>
-          , where the work is read as packaging. For how a project is scoped, see{" "}
+          . For how a project is scoped, see{" "}
           <a href="/how-we-work" className="longform-link">
             how we work
           </a>{" "}
