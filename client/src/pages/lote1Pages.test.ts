@@ -187,6 +187,28 @@ describe("lote 1 pages", () => {
     }
   });
 
+  it("names each related agency phrase once in the visible copy", () => {
+    render(AtlaSaasBranding, "/saas-branding");
+    const saas = container.textContent ?? "";
+    expect(saas.match(/software branding agency/gi)).toHaveLength(1);
+    expect(saas).toContain(
+      "Atla is a software branding agency that builds those systems for software companies: positioning, identity, website and decks, designed as one, with room to grow with the company.",
+    );
+    expect(container.querySelector("h1")?.textContent).toBe("SaaS branding that does not look like everyone else's");
+
+    act(() => root.unmount());
+    root = createRoot(container);
+    render(AtlaStartupBranding, "/startup-branding");
+    const startup = container.textContent ?? "";
+    expect(startup.match(/branding agency for startups/gi)).toHaveLength(1);
+    expect(startup).toContain(
+      "Atla is a branding agency for startups when the brand starts to cost you: right before a round, or right after one.",
+    );
+    expect(container.querySelector("h1")?.textContent).toBe(
+      "Startup branding for companies about to raise, or just done",
+    );
+  });
+
   it("corrects Anything and Pathize on startup branding and lists the verticals", () => {
     render(AtlaStartupBranding, "/startup-branding");
     const text = container.textContent ?? "";
