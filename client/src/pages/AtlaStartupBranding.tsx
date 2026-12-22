@@ -25,7 +25,7 @@ export default function AtlaStartupBranding() {
       <LongformHero
         h1="Startup branding for companies about to raise, or just done"
         paragraphs={[
-          "Atla is a startup branding agency for the moment the brand starts to cost you: right before a round, or right after one. We build positioning, identity and website as one system, so the company investors meet in the deck is the same company customers meet in the product and buyers meet in procurement.",
+          "Atla is a branding agency for startups when the brand starts to cost you: right before a round, or right after one. We build positioning, identity and website as one system, so the company investors meet in the deck is the same company customers meet in the product and buyers meet in procurement.",
         ]}
         cta={<LongformAction href="/brief">Start a project →</LongformAction>}
       />
