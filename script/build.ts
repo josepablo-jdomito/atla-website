@@ -745,7 +745,7 @@ async function prerenderRoutes() {
     {
       pathname: "/saas-branding",
       title: formatMetaTitle("SaaS Branding Agency for Software Companies", "Atla"),
-      description: "Most SaaS brands look interchangeable. Positioning, identity, website and decks built as one system for software companies that want to be remembered.",
+      description: "Atla is a SaaS branding agency for software companies that should not look like everyone else's. Positioning, identity, website and decks built as one system.",
       image: workFeaturedImage,
       includeInSitemap: true,
       structuredData: LOTE_PAGES.find((page) => page.path === "/saas-branding")?.schema as Record<string, unknown>,

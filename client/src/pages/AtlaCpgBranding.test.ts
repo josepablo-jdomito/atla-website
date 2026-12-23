@@ -7,7 +7,7 @@ import { memoryLocation } from "wouter/memory-location";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AtlaCpgBranding from "./AtlaCpgBranding";
 import Services from "./Services";
-import { INDUSTRY_SERVICE_PAGES } from "@/lib/serviceSchema";
+import { INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "@/lib/serviceSchema";
 
 vi.mock("@/hooks/use-analytics", () => ({ trackEvent: vi.fn() }));
 
@@ -68,9 +68,23 @@ describe("/cpg-branding refresh", () => {
     }
     expect(main.querySelector('a[href="/projects/tigretigre"]')).toBeNull();
     expect(main.querySelector('a[href="/projects/reggie"]')).toBeNull();
+    expect(main.textContent).toContain("Shelf readiness: what the pack has to do in a few seconds");
+    expect(main.textContent).toContain("Recognized from a distance.");
+    expect(main.querySelector('a[href="/projects/pax-and-beneficia"]')).not.toBeNull();
     const questions = Array.from(main.querySelectorAll(".longform-faq h3")).map((node) => node.textContent);
     expect(questions).toEqual(INDUSTRY_SERVICE_PAGES.cpg.faqItems.map((item) => item.question));
+    expect(questions).toContain("What makes packaging shelf ready?");
+    expect(questions).toContain("Can you design packaging for products sold both in stores and online?");
     expect(questions.join(" ")).not.toMatch(/Amazon/);
+    const schema = buildServiceSchema(INDUSTRY_SERVICE_PAGES.cpg);
+    const faq = schema.find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faq.mainEntity.map((item) => item.name)).toEqual(questions);
+    faq.mainEntity.forEach((item, index) => {
+      const answer = main.querySelectorAll(".longform-faq")[index]?.querySelector("p")?.textContent ?? "";
+      expect(answer).toBe(item.acceptedAnswer.text);
+    });
   });
 });
 

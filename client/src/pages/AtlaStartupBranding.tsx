@@ -108,6 +108,14 @@ export default function AtlaStartupBranding() {
           <a href="/climate-tech-branding" className="longform-link">
             climate tech
           </a>
+          . If you are a funded security startup, see our{" "}
+          <a href="/cybersecurity-branding" className="longform-link">
+            cybersecurity branding
+          </a>
+          . If you build developer tools, APIs or infrastructure, see our{" "}
+          <a href="/devtools-branding" className="longform-link">
+            developer tools branding
+          </a>
           .
         </LongformParagraph>
       </LongformSection>

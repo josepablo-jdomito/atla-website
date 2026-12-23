@@ -43,6 +43,12 @@ const COPY = {
         href: "/projects/anything-ai",
         name: "Anything AI",
         body: 'Anything, first called Create, is an AI app builder: you type what you want and it comes back as a working product. The company came to Atla with a launch date and a brand to rebuild before it. In the middle of the project they chose the name Anything, and the identity had to carry it. The brand became typographic, an editorial serif italic set against a plain grotesk, and stayed free of the glow and gradients the category leans on. Website, brand identity and motion: the homepage with its "i want to build a..." prompt, launch assets, and a brand book in PDF and Figma. Zaria Zinn, founding designer, wrote the day after launch that it went very well, and that the computer in a field had been a huge hit. The funding round that followed made TechCrunch. United States, 2026.',
+        afterBody: {
+          before: " If you are building an AI product, see how we approach ",
+          href: "/ai-startup-branding",
+          label: "AI startup branding",
+          after: ".",
+        },
       },
       {
         slug: "angeles-wellness",
@@ -59,7 +65,9 @@ const COPY = {
     process: { href: "/how-we-work", label: "how we work" },
     beforeScope: ". The full scope is on ",
     scope: { href: "/services", label: "services" },
-    after: ".",
+    after: ". For software companies, see our work on ",
+    saas: { href: "/saas-branding", label: "SaaS brand positioning" },
+    afterSaas: ", identity, website and decks.",
   },
   based: {
     title: "Based in Austin, Texas",
@@ -151,7 +159,18 @@ export default function AtlaBrandingAgencyAustin() {
                 <h3 className="austin-case__name">{item.name}</h3>
                 <CaseHero project={bySlug.get(item.slug)} priority={index === 0} />
               </Link>
-              <p className="longform-text">{item.body}</p>
+              <p className="longform-text">
+                {item.body}
+                {"afterBody" in item ? (
+                  <>
+                    {item.afterBody.before}
+                    <a href={item.afterBody.href} className="longform-link">
+                      {item.afterBody.label}
+                    </a>
+                    {item.afterBody.after}
+                  </>
+                ) : null}
+              </p>
             </article>
           ))}
         </div>
@@ -169,6 +188,10 @@ export default function AtlaBrandingAgencyAustin() {
             {COPY.how.scope.label}
           </a>
           {COPY.how.after}
+          <a href={COPY.how.saas.href} className="longform-link">
+            {COPY.how.saas.label}
+          </a>
+          {COPY.how.afterSaas}
         </LongformParagraph>
       </LongformSection>
 

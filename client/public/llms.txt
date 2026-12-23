@@ -40,6 +40,10 @@ The ways in, the same on every page: Audit, Brand system, Full build, Fractional
 - [CPG branding and packaging](https://www.atla.design/cpg-branding)
 - [Wellness branding](https://www.atla.design/wellness-branding)
 - [SaaS branding](https://www.atla.design/saas-branding)
+- [AI startup branding](https://www.atla.design/ai-startup-branding): branding for AI startups that need to be told apart from their category
+- [Climate tech branding](https://www.atla.design/climate-tech-branding): branding for climate companies that have to be believed
+- [Cybersecurity branding](https://www.atla.design/cybersecurity-branding): branding for security companies buyers have to believe
+- [Developer tools branding](https://www.atla.design/devtools-branding): branding for developer tools that engineers and buyers both trust
 
 ## Work and writing
 
