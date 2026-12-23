@@ -125,15 +125,35 @@ export default function AtlaBrandingAgencyAustin() {
     >
       <LongformHero
         h1={COPY.hero.h1}
-        paragraphs={[COPY.hero.lead]}
+        paragraphs={[
+          <>
+            {COPY.hero.lead} If you are a startup getting ready to launch, see our{" "}
+            <a href="/startup-branding" className="longform-link">
+              startup brand positioning
+            </a>{" "}
+            work.
+          </>,
+        ]}
         cta={<LongformAction href="/brief">Start a project</LongformAction>}
       />
 
       <LongformSection title={COPY.why.title}>
         <div className="austin-reasons">
-          {COPY.why.reasons.map((text) => (
+          {COPY.why.reasons.map((text, index) => (
             <div key={text.slice(0, 24)} className="austin-reason">
-              <LongformParagraph>{text}</LongformParagraph>
+              <LongformParagraph>
+                {text}
+                {index === 0 ? (
+                  <>
+                    {" "}
+                    For financial technology companies, see our approach to{" "}
+                    <a href="/fintech-branding" className="longform-link">
+                      fintech brand identity
+                    </a>
+                    .
+                  </>
+                ) : null}
+              </LongformParagraph>
             </div>
           ))}
           <div className="austin-reason">

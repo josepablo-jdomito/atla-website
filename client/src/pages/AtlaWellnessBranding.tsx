@@ -113,7 +113,20 @@ export default function AtlaWellnessBranding() {
         {FAQ_ITEMS.map((item) => (
           <LongformFaqItem key={item.question}>
             <LongformSubTitle>{item.question}</LongformSubTitle>
-            <LongformParagraph>{item.answer}</LongformParagraph>
+            <LongformParagraph>
+              {item.question === "Do you work with health tech and digital health platforms?" ? (
+                <>
+                  Yes. We have built brand systems for health-tech teams where the identity has to hold across the app,
+                  the marketing site and investor materials. For startups in other categories, see our{" "}
+                  <a href="/startup-branding" className="longform-link">
+                    startup branding
+                  </a>
+                  .
+                </>
+              ) : (
+                item.answer
+              )}
+            </LongformParagraph>
           </LongformFaqItem>
         ))}
       </LongformSection>
@@ -134,6 +147,10 @@ export default function AtlaWellnessBranding() {
           and the full{" "}
           <a href="/services" className="longform-link">
             service scope
+          </a>
+          . If you build financial technology, see our{" "}
+          <a href="/fintech-branding" className="longform-link">
+            fintech branding for companies that must be trusted
           </a>
           .
         </LongformParagraph>

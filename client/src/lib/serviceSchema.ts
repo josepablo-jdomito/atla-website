@@ -176,7 +176,7 @@ export const INDUSTRY_SERVICE_PAGES = {
       {
         question: "Do you work with health tech and digital health platforms?",
         answer:
-          "Yes. We have built brand systems for health-tech teams where the identity has to hold across the app, the marketing site and investor materials.",
+          "Yes. We have built brand systems for health-tech teams where the identity has to hold across the app, the marketing site and investor materials. For startups in other categories, see our startup branding.",
       },
       {
         question: "Can you help with supplement packaging specifically?",
@@ -344,6 +344,23 @@ export const INDUSTRY_SERVICE_PAGES = {
         answer:
           "Usually, for a full rebrand. At that stage you need a clean, credible identity that does not work against you in a pitch meeting. The full system comes after product-market fit.",
       },
+      {
+        question:
+          "Our website, pitch deck, and product look like three different companies. Who can unify everything before we launch?",
+        answer:
+          "Atla does that work before launch. We settle one positioning first, then design the identity, the website and the deck from it, so the site, the deck and the product tell the same story. Anything AI, an AI app builder, came to Atla with a launch date on the calendar and a brand to rebuild before it. We diagnose what is broken first.",
+      },
+      {
+        question: "Should a seed-stage startup hire a branding agency or a freelancer before launching?",
+        answer:
+          "It depends on how many pieces have to match. A freelancer can be a good fit for one piece, such as a logo. If your positioning, website and deck need to tell the same story before launch, one team that owns all of them avoids drift between pieces. At Atla, strategy comes before design, and the people in the kickoff do the work.",
+      },
+      {
+        question:
+          "We have a launch date on the calendar and need to rebuild our brand before it. Can you rebrand us before we launch?",
+        answer:
+          "Yes. A launch is a good moment to settle the brand, because customers, investors and buyers meet the company at once. Anything AI, an AI app builder, came to Atla with a launch date on the calendar and a brand to rebuild before it, and chose a new name in the middle of the project. We scope the work around your date and tell you honestly what fits before it.",
+      },
     ],
   },
   brandingAgencyAustin: {
@@ -374,8 +391,74 @@ export const INDUSTRY_SERVICE_PAGES = {
   },
 } satisfies Record<string, ServiceSchemaInput & { faqItems: ServiceFaqItem[]; metaTitle?: string }>;
 
+/** Exact @graph JSON-LD for /startup-branding, shared by the page and the prerender. */
+export const STARTUP_BRANDING_GRAPH = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.atla.design/#organization",
+      name: "Atla",
+      url: "https://www.atla.design/",
+      logo: "https://www.atla.design/figmaAssets/logo.svg",
+      sameAs: [
+        "https://www.instagram.com/atla.design",
+        "https://www.behance.net/atla",
+        "https://www.linkedin.com/company/atlabrandingagency",
+      ],
+      knowsAbout: [
+        "Startup branding",
+        "Fintech branding",
+        "SaaS branding",
+        "Brand strategy",
+        "Brand identity",
+        "Website design",
+        "Pitch deck design",
+      ],
+      areaServed: ["United States", "Latin America"],
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.atla.design/startup-branding#service",
+      name: "Startup branding",
+      serviceType: "Brand strategy and identity for startups before launch",
+      url: "https://www.atla.design/startup-branding",
+      description:
+        "Atla is a startup branding agency. Before launch, we make your positioning, website and deck tell the same story. See the Anything AI case.",
+      provider: { "@id": "https://www.atla.design/#organization" },
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "Founders and leaders of startups preparing to launch",
+      },
+      areaServed: ["United States", "Latin America"],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.atla.design/startup-branding#faq",
+      mainEntity: INDUSTRY_SERVICE_PAGES.startup.faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.atla.design/startup-branding#breadcrumb",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.atla.design/" },
+        { "@type": "ListItem", position: 2, name: "Services", item: "https://www.atla.design/services" },
+        { "@type": "ListItem", position: 3, name: "Startup branding", item: "https://www.atla.design/startup-branding" },
+      ],
+    },
+  ],
+};
+
 /** Prerendered JSON-LD by route, for script/build.ts. */
 export function industryServiceSchemaForPath(pathname: string) {
+  if (pathname === "/startup-branding") return STARTUP_BRANDING_GRAPH;
   const page = Object.values(INDUSTRY_SERVICE_PAGES).find((entry) => entry.path === pathname);
   return page ? buildServiceSchema(page) : undefined;
 }

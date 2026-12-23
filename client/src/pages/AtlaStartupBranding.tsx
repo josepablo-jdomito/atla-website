@@ -8,7 +8,7 @@ import {
   LongformSection,
   LongformSubTitle,
 } from "@/components/atla/AtlaLongformLayout";
-import { INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "@/lib/serviceSchema";
+import { INDUSTRY_SERVICE_PAGES, STARTUP_BRANDING_GRAPH } from "@/lib/serviceSchema";
 
 const SERVICE_PAGE = INDUSTRY_SERVICE_PAGES.startup;
 const FAQ_ITEMS = SERVICE_PAGE.faqItems;
@@ -20,7 +20,7 @@ export default function AtlaStartupBranding() {
       title="Startup Branding Agency for Funded Startups"
       titleSuffix="Atla"
       description="Atla builds brand strategy and identity for startups before and after a raise. See the work for Anything AI and Pathize Health."
-      structuredData={buildServiceSchema(SERVICE_PAGE)}
+      structuredData={STARTUP_BRANDING_GRAPH}
     >
       <LongformHero
         h1="Startup branding for companies about to raise, or just done"

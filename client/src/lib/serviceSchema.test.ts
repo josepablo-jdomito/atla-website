@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { AUSTIN_ADDRESS } from "@shared/siteSeo";
-import { AUSTIN_LOCAL_BODY, AUSTIN_LOCAL_ID, INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "./serviceSchema";
+import {
+  AUSTIN_LOCAL_BODY,
+  AUSTIN_LOCAL_ID,
+  INDUSTRY_SERVICE_PAGES,
+  STARTUP_BRANDING_GRAPH,
+  buildServiceSchema,
+  industryServiceSchemaForPath,
+} from "./serviceSchema";
 
 describe("Austin local schema", () => {
   const page = INDUSTRY_SERVICE_PAGES.brandingAgencyAustin;
@@ -79,5 +86,25 @@ describe("Austin local schema", () => {
       name: "Atla",
       url: "https://www.atla.design",
     });
+  });
+});
+
+describe("Startup branding @graph", () => {
+  it("emits Organization, Service, eight FAQs and BreadcrumbList", () => {
+    expect(industryServiceSchemaForPath("/startup-branding")).toBe(STARTUP_BRANDING_GRAPH);
+    expect(STARTUP_BRANDING_GRAPH["@graph"].map((node) => node["@type"])).toEqual([
+      "Organization",
+      "Service",
+      "FAQPage",
+      "BreadcrumbList",
+    ]);
+    const faq = STARTUP_BRANDING_GRAPH["@graph"].find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: Array<{ name: string }>;
+    };
+    expect(faq.mainEntity).toHaveLength(8);
+    expect(faq.mainEntity.map((item) => item.name)).toEqual(
+      INDUSTRY_SERVICE_PAGES.startup.faqItems.map((item) => item.question),
+    );
+    expect(JSON.stringify(STARTUP_BRANDING_GRAPH)).not.toMatch(/—|–/);
   });
 });
