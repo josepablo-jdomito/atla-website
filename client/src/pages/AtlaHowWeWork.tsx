@@ -125,12 +125,20 @@ export default function AtlaHowWeWork() {
         <LongformSubTitle>What happens</LongformSubTitle>
         <LongformParagraph>
           The identity goes onto the touchpoints that matter for launch and growth, with guidelines your team can use
-          without us.
+          without us. For fintech companies, those touchpoints include the documents buyers check; see our{" "}
+          <a href="/fintech-branding" className="longform-link">
+            fintech branding
+          </a>
+          .
         </LongformParagraph>
         <LongformSubTitle>Typical deliverables</LongformSubTitle>
         <LongformParagraph>
           Website design and handoff, packaging specs, social templates, investor and sales materials, and environmental
-          guidelines.
+          guidelines. For a startup heading into launch, see our{" "}
+          <a href="/startup-branding" className="longform-link">
+            pre-launch startup branding
+          </a>
+          .
         </LongformParagraph>
         <LongformSubTitle>Output</LongformSubTitle>
         <LongformParagraph>

@@ -123,7 +123,19 @@ export default function About() {
               {engagements.engagements.map((item) => (
                 <li key={item.title} className="how-step">
                   <h3 className="site-item-title how-step__title">{item.title}</h3>
-                  <p className="how-step__body">{item.line}</p>
+                  <p className="how-step__body">
+                    {item.line}
+                    {item.title === "Full build" ? (
+                      <>
+                        {" "}
+                        For founders getting ready to ship, see our{" "}
+                        <Link href="/startup-branding" className="longform-link">
+                          startup branding before launch
+                        </Link>
+                        .
+                      </>
+                    ) : null}
+                  </p>
                 </li>
               ))}
             </ol>

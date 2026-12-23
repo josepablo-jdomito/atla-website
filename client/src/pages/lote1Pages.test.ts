@@ -46,12 +46,12 @@ const REQUIRED_LINKS: Record<string, string[]> = {
   "/saas-branding": ["/saas-rebranding", "/b2b-saas-branding", "/brief", "/journal/how-to-select-a-branding-agency", "/journal/how-much-does-branding-cost"],
   "/startup-branding": ["/saas-branding", "/brief", "/ai-startup-branding", "/fintech-branding", "/healthtech-branding", "/climate-tech-branding", "/cybersecurity-branding", "/devtools-branding"],
   "/saas-rebranding": ["/saas-branding", "/brief"],
-  "/b2b-saas-branding": ["/saas-branding", "/brief", "/ai-startup-branding", "/climate-tech-branding", "/cybersecurity-branding", "/devtools-branding"],
+  "/b2b-saas-branding": ["/saas-branding", "/brief", "/ai-startup-branding", "/climate-tech-branding", "/cybersecurity-branding", "/devtools-branding", "/startup-branding", "/fintech-branding"],
   "/ai-startup-branding": ["/startup-branding", "/brief"],
   "/devtools-branding": ["/saas-branding", "/brief"],
   "/fintech-branding": ["/saas-branding", "/startup-branding", "/brief"],
   "/cybersecurity-branding": ["/b2b-saas-branding", "/saas-branding", "/brief"],
-  "/healthtech-branding": ["/startup-branding", "/brief"],
+  "/healthtech-branding": ["/startup-branding", "/brief", "/fintech-branding"],
   "/climate-tech-branding": ["/startup-branding", "/brief"],
   "/pitch-deck-design": ["/startup-branding", "/brief"],
   "/motion-design": ["/saas-branding", "/brief"],
@@ -198,6 +198,29 @@ describe("lote 1 pages", () => {
     expect(hrefs()).toEqual(expect.arrayContaining(["/cybersecurity-branding", "/devtools-branding"]));
     expect(text).toContain("If you are a funded security startup, see our cybersecurity branding.");
     expect(text).toContain("If you build developer tools, APIs or infrastructure, see our developer tools branding.");
+  });
+
+  it("lists eight startup FAQs that match the @graph FAQPage", () => {
+    render(AtlaStartupBranding, "/startup-branding");
+    const graph = (
+      document.querySelector('script[type="application/ld+json"]')?.textContent
+        ? JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!)
+        : null
+    ) as { "@graph"?: Array<{ "@type"?: string; mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }> }> } | null;
+    const faq = graph?.["@graph"]?.find((node) => node["@type"] === "FAQPage");
+    const questions = Array.from(container.querySelectorAll(".longform-faq"));
+    expect(questions).toHaveLength(8);
+    expect(faq?.mainEntity).toHaveLength(8);
+    faq?.mainEntity?.forEach((item, index) => {
+      const node = questions[index];
+      expect(node.querySelector("h3")?.textContent).toBe(item.name);
+      const answer = Array.from(node.querySelectorAll("p"))
+        .map((paragraph) => paragraph.textContent ?? "")
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+      expect(answer).toBe(item.acceptedAnswer.text.replace(/\s+/g, " ").trim());
+    });
   });
 
   it("leaves the home h1 unchanged", () => {
