@@ -43,10 +43,10 @@ const PAGES: Array<[string, ComponentType]> = [
 
 /** Links section 4 of the publication requires on each page. */
 const REQUIRED_LINKS: Record<string, string[]> = {
-  "/saas-branding": ["/saas-rebranding", "/b2b-saas-branding", "/brief"],
-  "/startup-branding": ["/saas-branding", "/brief", "/ai-startup-branding", "/fintech-branding", "/healthtech-branding", "/climate-tech-branding"],
+  "/saas-branding": ["/saas-rebranding", "/b2b-saas-branding", "/brief", "/journal/how-to-select-a-branding-agency", "/journal/how-much-does-branding-cost"],
+  "/startup-branding": ["/saas-branding", "/brief", "/ai-startup-branding", "/fintech-branding", "/healthtech-branding", "/climate-tech-branding", "/cybersecurity-branding", "/devtools-branding"],
   "/saas-rebranding": ["/saas-branding", "/brief"],
-  "/b2b-saas-branding": ["/saas-branding", "/brief"],
+  "/b2b-saas-branding": ["/saas-branding", "/brief", "/ai-startup-branding", "/climate-tech-branding", "/cybersecurity-branding", "/devtools-branding"],
   "/ai-startup-branding": ["/startup-branding", "/brief"],
   "/devtools-branding": ["/saas-branding", "/brief"],
   "/fintech-branding": ["/saas-branding", "/startup-branding", "/brief"],
@@ -195,6 +195,9 @@ describe("lote 1 pages", () => {
     expect(text).toContain("free of the glow");
     expect(text).toContain("Long COVID");
     expect(hrefs()).toEqual(expect.arrayContaining(["/projects/anything-ai", "/projects/pathize-health"]));
+    expect(hrefs()).toEqual(expect.arrayContaining(["/cybersecurity-branding", "/devtools-branding"]));
+    expect(text).toContain("If you are a funded security startup, see our cybersecurity branding.");
+    expect(text).toContain("If you build developer tools, APIs or infrastructure, see our developer tools branding.");
   });
 
   it("leaves the home h1 unchanged", () => {

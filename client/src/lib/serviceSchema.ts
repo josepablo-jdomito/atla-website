@@ -155,6 +155,16 @@ export const INDUSTRY_SERVICE_PAGES = {
         question: "How do you handle line extensions?",
         answer: "We build the first system to stretch. A new variant extends it instead of reopening it.",
       },
+      {
+        question: "What makes packaging shelf ready?",
+        answer:
+          "It is recognized from a distance, understood up close and consistent across the range. On Ando, the pouch explains the product in plain steps. On Tequila Unido, the work went past the front label to the case box and shipper artwork ready for the distributor.",
+      },
+      {
+        question: "Can you design packaging for products sold both in stores and online?",
+        answer:
+          "Yes. We build one system so the product reads the same on the shelf, on a marketplace thumbnail and on its own product page. The launch assets for the website, ads and social come from the same identity as the pack.",
+      },
     ],
   },
   wellness: {

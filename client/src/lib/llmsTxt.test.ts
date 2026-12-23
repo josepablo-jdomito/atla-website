@@ -59,6 +59,23 @@ describe("llms.txt source", () => {
     expect(LLMS).toContain("filterable by sector, discipline, place and year");
   });
 
+  it("lists the four software verticals that were missing from Work by industry", () => {
+    const industry = LLMS.slice(LLMS.indexOf("## Work by industry"), LLMS.indexOf("## Work and writing"));
+    expect(industry).toContain("- [SaaS branding](https://www.atla.design/saas-branding)");
+    expect(industry).toContain(
+      "- [AI startup branding](https://www.atla.design/ai-startup-branding): branding for AI startups that need to be told apart from their category",
+    );
+    expect(industry).toContain(
+      "- [Climate tech branding](https://www.atla.design/climate-tech-branding): branding for climate companies that have to be believed",
+    );
+    expect(industry).toContain(
+      "- [Cybersecurity branding](https://www.atla.design/cybersecurity-branding): branding for security companies buyers have to believe",
+    );
+    expect(industry).toContain(
+      "- [Developer tools branding](https://www.atla.design/devtools-branding): branding for developer tools that engineers and buyers both trust",
+    );
+  });
+
   it("names the Austin studio once, in Studio, with the one address", () => {
     const studio = LLMS.slice(LLMS.indexOf("## Studio"), LLMS.indexOf("## Services"));
     const line = `- [Austin branding agency](https://www.atla.design/branding-agency-austin): Atla is based in Austin, Texas, at ${AUSTIN_ADDRESS}`;

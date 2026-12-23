@@ -221,6 +221,49 @@ export default function AtlaCpgBranding() {
         </LongformParagraph>
       </LongformSection>
 
+      <LongformSection title="Shelf readiness: what the pack has to do in a few seconds">
+        <LongformParagraph>
+          Shelf readiness means the product can be recognized, understood and trusted in the moment someone sees it, on a
+          shelf, in a marketplace thumbnail or on its own product page. In our CPG work, that comes down to four checks:
+        </LongformParagraph>
+        <div className="longform-prose">
+          <ul>
+            <li>
+              <strong>Recognized from a distance.</strong> On Pax &amp; Beneficia, a coffee roaster that sells roasted
+              coffee and syrups, the challenge was an identity bold enough to stand out on a shelf and still true to the
+              café culture that started the company.
+            </li>
+            <li>
+              <strong>Understood up close.</strong> The Ando pouch explains the product in plain steps, starting with
+              taking Ando before you drink.
+            </li>
+            <li>
+              <strong>Ready for retail beyond the front.</strong> Tequila Unido needed labels for four expressions, plus
+              the case box and shipper artwork, ready to print for the distributor.
+            </li>
+            <li>
+              <strong>Ready for the range.</strong> A new variant should extend the system instead of reopening it, so the
+              shelf still reads as one brand.
+            </li>
+          </ul>
+        </div>
+        <LongformParagraph>
+          See the packaging work:{" "}
+          <a href="/projects/pax-and-beneficia" className="longform-link">
+            Pax &amp; Beneficia
+          </a>
+          ,{" "}
+          <a href="/projects/ando" className="longform-link">
+            Ando
+          </a>{" "}
+          and{" "}
+          <a href="/projects/tequila-unido" className="longform-link">
+            Tequila Unido
+          </a>
+          .
+        </LongformParagraph>
+      </LongformSection>
+
       <LongformSection title="Questions CPG teams ask">
         {FAQ_ITEMS.map((item) => (
           <LongformFaqItem key={item.question}>
