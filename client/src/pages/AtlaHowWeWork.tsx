@@ -58,7 +58,12 @@ export default function AtlaHowWeWork() {
       <LongformSection title="Read the market">
         <LongformSubTitle>What happens</LongformSubTitle>
         <LongformParagraph>
-          We map the business, the market, the audience and the constraints you work under.
+          We map the business, the market, the audience and the constraints you work under, including regulated
+          categories like{" "}
+          <a href="/healthtech-branding" className="longform-link">
+            healthtech branding for digital health
+          </a>
+          .
         </LongformParagraph>
         <LongformSubTitle>Activities</LongformSubTitle>
         <LongformParagraph>
@@ -83,7 +88,12 @@ export default function AtlaHowWeWork() {
       <LongformSection title="Pick the position">
         <LongformSubTitle>What happens</LongformSubTitle>
         <LongformParagraph>
-          Research turns into decisions: positioning, audience, messaging and competitive framing.
+          Research turns into decisions: positioning, audience, messaging and competitive framing, whether for enterprise
+          software or{" "}
+          <a href="/devtools-branding" className="longform-link">
+            developer tools branding
+          </a>
+          .
         </LongformParagraph>
         <LongformSubTitle>Activities</LongformSubTitle>
         <LongformParagraph>
@@ -129,7 +139,12 @@ export default function AtlaHowWeWork() {
           <a href="/fintech-branding" className="longform-link">
             fintech branding
           </a>
-          .
+          . Software teams that need the product, the website and the sales deck to look like one company can see how we
+          handle that on our{" "}
+          <a href="/saas-branding" className="longform-link">
+            SaaS branding agency
+          </a>{" "}
+          page.
         </LongformParagraph>
         <LongformSubTitle>Typical deliverables</LongformSubTitle>
         <LongformParagraph>
@@ -137,6 +152,10 @@ export default function AtlaHowWeWork() {
           guidelines. For a startup heading into launch, see our{" "}
           <a href="/startup-branding" className="longform-link">
             pre-launch startup branding
+          </a>
+          . For a dining room, menus, signage and the first website are part of that handover; see our{" "}
+          <a href="/restaurant-branding-austin" className="longform-link">
+            restaurant branding work
           </a>
           .
         </LongformParagraph>

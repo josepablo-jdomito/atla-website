@@ -44,7 +44,12 @@ export default function AtlaHospitalityBranding() {
         <LongformSubTitle>One identity for every touchpoint</LongformSubTitle>
         <LongformParagraph>
           Logo, type, color, icons and the rules for using them on menus, signage, packaging, uniforms, key cards, screens
-          and print. One system instead of a pile of loose assets.
+          and print. One system instead of a pile of loose assets. For consumer products moving into retail shelves, see
+          our{" "}
+          <a href="/cpg-branding" className="longform-link">
+            CPG branding and packaging
+          </a>{" "}
+          work.
         </LongformParagraph>
         <LongformSubTitle>Digital design for booking</LongformSubTitle>
         <LongformParagraph>
@@ -140,7 +145,11 @@ export default function AtlaHospitalityBranding() {
           <a href="/" className="longform-link">
             work archive
           </a>
-          .
+          . For restaurant projects specifically, our{" "}
+          <a href="/restaurant-branding-austin" className="longform-link">
+            restaurant branding agency
+          </a>{" "}
+          page walks through two dining concepts.
         </LongformParagraph>
       </LongformSection>
 

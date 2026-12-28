@@ -232,6 +232,10 @@ export default function AtlaBrandStrategy() {
           <a href="/" className="longform-link">
             work archive
           </a>
+          . Restaurant projects have their own page:{" "}
+          <a href="/restaurant-branding-austin" className="longform-link">
+            restaurant branding
+          </a>
           .
         </LongformParagraph>
       </LongformSection>

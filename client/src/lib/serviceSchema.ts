@@ -250,6 +250,26 @@ export const INDUSTRY_SERVICE_PAGES = {
         answer:
           "Alma Brava is a mezcal from San Luis Potosí that began life as Xantolo. Tequila Unido is a tequila built alone by Carlos Alvarado, a Texan with roots in Jalisco. Both are on the beverage branding page.",
       },
+      {
+        question: "What does a restaurant branding agency do?",
+        answer:
+          "It decides how a restaurant should be understood and designs the identity that carries that decision, from the logo and type to menus, signage, packaging and the website.",
+      },
+      {
+        question: "Do you only work with restaurants in Austin?",
+        answer:
+          "No. We are based in Austin, Texas, and the restaurant projects shown on this page are in San José del Cabo and San Luis Potosí.",
+      },
+      {
+        question: "How is restaurant branding different from hospitality branding?",
+        answer:
+          "Restaurant branding focuses on a dining concept: its name, menu, signage and the way guests meet it. Hospitality branding covers hotels, resorts and the wider guest journey across a property.",
+      },
+      {
+        question: "Can you brand a restaurant that opens inside a hotel or resort?",
+        answer:
+          "Yes. The new concept needs its own identity while staying clearly part of the property, which is the problem Rústico had to solve beside the restaurant Acre already ran.",
+      },
     ],
   },
   beverage: {
@@ -456,9 +476,137 @@ export const STARTUP_BRANDING_GRAPH = {
   ],
 };
 
+function faqGraphEntity(faqItems: ReadonlyArray<ServiceFaqItem>) {
+  return faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  }));
+}
+
+/** Exact @graph JSON-LD for /cpg-branding, shared by the page and the prerender. */
+export const CPG_BRANDING_GRAPH = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.atla.design/#organization",
+      name: "Atla",
+      url: "https://www.atla.design/",
+      logo: "https://www.atla.design/figmaAssets/logo.svg",
+      sameAs: [
+        "https://www.instagram.com/atla.design",
+        "https://www.behance.net/atla",
+        "https://www.linkedin.com/company/atlabrandingagency",
+      ],
+      knowsAbout: ["CPG branding", "Packaging design", "Brand strategy", "Brand identity", "Retail brand systems"],
+      areaServed: ["United States", "Latin America"],
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.atla.design/cpg-branding#service",
+      name: "CPG branding agency for products that get picked off the shelf",
+      serviceType: "Brand strategy, identity and packaging for CPG companies",
+      url: "https://www.atla.design/cpg-branding",
+      description:
+        "Atla is a CPG branding agency for product brands: strategy, identity and packaging for Ando, Bovi Health, Oxylife and Tequila Unido.",
+      areaServed: ["United States", "Latin America"],
+      provider: {
+        "@type": "Organization",
+        "@id": "https://www.atla.design/#organization",
+        name: "Atla",
+        url: "https://www.atla.design/",
+      },
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "Founders and brand leaders of consumer packaged goods companies",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.atla.design/cpg-branding#faq",
+      mainEntity: faqGraphEntity(INDUSTRY_SERVICE_PAGES.cpg.faqItems),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.atla.design/cpg-branding#breadcrumb",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.atla.design/" },
+        { "@type": "ListItem", position: 2, name: "Services", item: "https://www.atla.design/services" },
+        { "@type": "ListItem", position: 3, name: "CPG branding", item: "https://www.atla.design/cpg-branding" },
+      ],
+    },
+  ],
+};
+
+/** Exact @graph JSON-LD for /restaurant-branding-austin, shared by the page and the prerender. */
+export const RESTAURANT_BRANDING_GRAPH = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.atla.design/#organization",
+      name: "Atla",
+      url: "https://www.atla.design/",
+      logo: "https://www.atla.design/figmaAssets/logo.svg",
+      sameAs: [
+        "https://www.instagram.com/atla.design",
+        "https://www.behance.net/atla",
+        "https://www.linkedin.com/company/atlabrandingagency",
+      ],
+      knowsAbout: ["Restaurant branding", "Hospitality branding", "Brand strategy", "Brand identity", "Website design"],
+      areaServed: ["United States", "Latin America"],
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.atla.design/restaurant-branding-austin#service",
+      name: "Restaurant branding",
+      serviceType: "Brand strategy and identity for restaurants",
+      url: "https://www.atla.design/restaurant-branding-austin",
+      description:
+        "Atla is a restaurant branding agency working from Austin. See Rústico in San José del Cabo and TigreTigre in San Luis Potosí.",
+      areaServed: ["United States", "Latin America"],
+      provider: {
+        "@type": "Organization",
+        "@id": "https://www.atla.design/#organization",
+        name: "Atla",
+        url: "https://www.atla.design/",
+      },
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "Restaurant owners and hospitality groups opening or repositioning a dining concept",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.atla.design/restaurant-branding-austin#faq",
+      mainEntity: faqGraphEntity(INDUSTRY_SERVICE_PAGES.restaurant.faqItems),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.atla.design/restaurant-branding-austin#breadcrumb",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.atla.design/" },
+        { "@type": "ListItem", position: 2, name: "Services", item: "https://www.atla.design/services" },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Restaurant branding",
+          item: "https://www.atla.design/restaurant-branding-austin",
+        },
+      ],
+    },
+  ],
+};
+
 /** Prerendered JSON-LD by route, for script/build.ts. */
 export function industryServiceSchemaForPath(pathname: string) {
   if (pathname === "/startup-branding") return STARTUP_BRANDING_GRAPH;
+  if (pathname === "/cpg-branding") return CPG_BRANDING_GRAPH;
+  if (pathname === "/restaurant-branding-austin") return RESTAURANT_BRANDING_GRAPH;
   const page = Object.values(INDUSTRY_SERVICE_PAGES).find((entry) => entry.path === pathname);
   return page ? buildServiceSchema(page) : undefined;
 }

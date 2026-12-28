@@ -33,7 +33,9 @@ const COPY = {
     proofBefore:
       "The proof is already on the work. We audited Casa Las Tortugas and set its brand architecture, a MICHELIN Key. We wrote the brand architecture and brand book for Acre's restaurant, a MICHELIN Green Star. Who we are, and how the studio is built, is on ",
     proofLink: { href: "/about", label: "Why Atla" },
-    proofAfter: ".",
+    proofAfter: ". The dining concept created for Acre is covered on our ",
+    proofRestaurant: { href: "/restaurant-branding-austin", label: "restaurant branding" },
+    proofRestaurantAfter: " page.",
   },
   cases: {
     title: "Selected work",
@@ -60,7 +62,9 @@ const COPY = {
   },
   how: {
     title: "How we work",
-    lead: "Every project follows the same steps, scaled to scope: read the market, talk to your people, pick the position, design the system, and hand it over. We show options grounded in the strategy, with a recommendation.",
+    lead: "Every project follows the same steps, scaled to scope: read the market, talk to your people, pick the position, design the system, and hand it over. We show options grounded in the strategy, with a recommendation. For founders building decarbonization and energy products, see how we work as a ",
+    climate: { href: "/climate-tech-branding", label: "climate tech branding agency" },
+    leadAfter: ".",
     beforeProcess: "The full process is on ",
     process: { href: "/how-we-work", label: "how we work" },
     beforeScope: ". The full scope is on ",
@@ -153,6 +157,16 @@ export default function AtlaBrandingAgencyAustin() {
                     .
                   </>
                 ) : null}
+                {index === 1 ? (
+                  <>
+                    {" "}
+                    For funded digital health teams, see our work in{" "}
+                    <a href="/healthtech-branding" className="longform-link">
+                      health technology branding
+                    </a>
+                    .
+                  </>
+                ) : null}
               </LongformParagraph>
             </div>
           ))}
@@ -163,6 +177,10 @@ export default function AtlaBrandingAgencyAustin() {
                 {COPY.why.proofLink.label}
               </a>
               {COPY.why.proofAfter}
+              <a href={COPY.why.proofRestaurant.href} className="longform-link">
+                {COPY.why.proofRestaurant.label}
+              </a>
+              {COPY.why.proofRestaurantAfter}
             </LongformParagraph>
           </div>
         </div>
@@ -197,7 +215,13 @@ export default function AtlaBrandingAgencyAustin() {
       </section>
 
       <LongformSection title={COPY.how.title}>
-        <LongformParagraph>{COPY.how.lead}</LongformParagraph>
+        <LongformParagraph>
+          {COPY.how.lead}
+          <a href={COPY.how.climate.href} className="longform-link">
+            {COPY.how.climate.label}
+          </a>
+          {COPY.how.leadAfter}
+        </LongformParagraph>
         <LongformParagraph>
           {COPY.how.beforeProcess}
           <a href={COPY.how.process.href} className="longform-link">

@@ -9,7 +9,7 @@ import { memoryLocation } from "wouter/memory-location";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AtlaRestaurantBrandingAustin from "./AtlaRestaurantBrandingAustin";
 import Services from "./Services";
-import { INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "@/lib/serviceSchema";
+import { INDUSTRY_SERVICE_PAGES, RESTAURANT_BRANDING_GRAPH } from "@/lib/serviceSchema";
 import { AUSTIN_ADDRESS, formatMetaTitle, MAX_META_TITLE_LENGTH } from "@shared/siteSeo";
 
 vi.mock("@/hooks/use-analytics", () => ({ trackEvent: vi.fn() }));
@@ -78,6 +78,7 @@ describe("/restaurant-branding-austin", () => {
       "Read as Acre's, and disappear into the field",
       "What was ready for the sign",
       "Casual on Tuesday, formal on Saturday",
+      "Hiring a restaurant branding agency: what the work covers",
       "Questions about the restaurants",
       "Working from Austin",
       "Tell us about the restaurant",
@@ -100,15 +101,26 @@ describe("/restaurant-branding-austin", () => {
     expect(text).toContain("double-headed tiger");
     expect(text).toContain(AUSTIN_ADDRESS);
     expect(text).toContain("Alma Brava");
-    expect(text).not.toMatch(/project page|listed under|The page says|Austin restaurant|restaurants in Austin|increased|award|%/);
+    expect(text).not.toMatch(/project page|listed under|The page says|Austin restaurant|increased|award|%/);
 
     const questions = Array.from(main.querySelectorAll(".longform-faq h3")).map((node) => node.textContent);
     expect(questions).toEqual(PAGE.faqItems.map((item) => item.question));
-    const service = buildServiceSchema(PAGE).find((node) => node["@type"] === "Service");
+    const graph = RESTAURANT_BRANDING_GRAPH["@graph"];
+    expect(graph.map((node) => node["@type"])).toEqual(["Organization", "Service", "FAQPage", "BreadcrumbList"]);
+    const service = graph.find((node) => node["@type"] === "Service");
     expect(service).toMatchObject({
-      name: PAGE.name,
+      name: "Restaurant branding",
       description: PAGE.description,
       url: "https://www.atla.design/restaurant-branding-austin",
+    });
+    const faq = graph.find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faq.mainEntity).toHaveLength(8);
+    faq.mainEntity.forEach((item, index) => {
+      const node = main.querySelectorAll(".longform-faq")[index];
+      expect(node?.querySelector("h3")?.textContent).toBe(item.name);
+      expect(node?.querySelector("p")?.textContent).toBe(item.acceptedAnswer.text);
     });
 
     const home = readFileSync(repo("client/src/pages/Home.tsx"), "utf8");

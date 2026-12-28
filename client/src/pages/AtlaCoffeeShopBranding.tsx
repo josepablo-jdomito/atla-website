@@ -89,7 +89,11 @@ export default function AtlaCoffeeShopBranding() {
           Pax &amp; Beneficia was already a roaster and a café group, and new locations kept opening. The brand had to
           come up to the mission and still be recognized on a shelf. Baristio had to feel like one place across the
           packaging, the room and the experience. One project is a rebrand of a company open since 2019. The other is a
-          2025 identity built to feel like more than a café.
+          2025 identity built to feel like more than a café. For packaged products sold on a shelf, see our{" "}
+          <a href="/cpg-branding" className="longform-link">
+            CPG branding agency
+          </a>{" "}
+          page.
         </LongformParagraph>
       </LongformSection>
 
@@ -116,6 +120,10 @@ export default function AtlaCoffeeShopBranding() {
           and the{" "}
           <a href="/services" className="longform-link">
             services overview
+          </a>
+          . If your project is a dining room, see how we work as a{" "}
+          <a href="/restaurant-branding-austin" className="longform-link">
+            restaurant branding agency
           </a>
           .
         </LongformParagraph>
