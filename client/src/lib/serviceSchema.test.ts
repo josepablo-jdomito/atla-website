@@ -5,6 +5,8 @@ import {
   AUSTIN_LOCAL_ID,
   INDUSTRY_SERVICE_PAGES,
   STARTUP_BRANDING_GRAPH,
+  CPG_BRANDING_GRAPH,
+  RESTAURANT_BRANDING_GRAPH,
   buildServiceSchema,
   industryServiceSchemaForPath,
 } from "./serviceSchema";
@@ -106,5 +108,35 @@ describe("Startup branding @graph", () => {
       INDUSTRY_SERVICE_PAGES.startup.faqItems.map((item) => item.question),
     );
     expect(JSON.stringify(STARTUP_BRANDING_GRAPH)).not.toMatch(/—|–/);
+  });
+});
+
+describe("CPG and restaurant @graph", () => {
+  it("emits Organization, Service, FAQPage and BreadcrumbList for CPG", () => {
+    expect(industryServiceSchemaForPath("/cpg-branding")).toBe(CPG_BRANDING_GRAPH);
+    expect(CPG_BRANDING_GRAPH["@graph"].map((node) => node["@type"])).toEqual([
+      "Organization",
+      "Service",
+      "FAQPage",
+      "BreadcrumbList",
+    ]);
+    const faq = CPG_BRANDING_GRAPH["@graph"].find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: Array<{ name: string }>;
+    };
+    expect(faq.mainEntity.map((item) => item.name)).toEqual(
+      INDUSTRY_SERVICE_PAGES.cpg.faqItems.map((item) => item.question),
+    );
+  });
+
+  it("emits eight restaurant FAQs that match the page copy", () => {
+    expect(industryServiceSchemaForPath("/restaurant-branding-austin")).toBe(RESTAURANT_BRANDING_GRAPH);
+    const faq = RESTAURANT_BRANDING_GRAPH["@graph"].find((node) => node["@type"] === "FAQPage") as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faq.mainEntity).toHaveLength(8);
+    expect(faq.mainEntity.map((item) => item.name)).toEqual(
+      INDUSTRY_SERVICE_PAGES.restaurant.faqItems.map((item) => item.question),
+    );
+    expect(JSON.stringify(RESTAURANT_BRANDING_GRAPH)).not.toMatch(/—|–/);
   });
 });

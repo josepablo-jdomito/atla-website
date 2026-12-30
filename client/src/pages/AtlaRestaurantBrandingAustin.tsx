@@ -8,7 +8,7 @@ import {
   LongformSection,
   LongformSubTitle,
 } from "@/components/atla/AtlaLongformLayout";
-import { INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "@/lib/serviceSchema";
+import { INDUSTRY_SERVICE_PAGES, RESTAURANT_BRANDING_GRAPH } from "@/lib/serviceSchema";
 import { AUSTIN_ADDRESS } from "@shared/siteSeo";
 
 const SERVICE_PAGE = INDUSTRY_SERVICE_PAGES.restaurant;
@@ -20,7 +20,7 @@ export default function AtlaRestaurantBrandingAustin() {
       pathname={SERVICE_PAGE.path}
       title={SERVICE_PAGE.metaTitle}
       description={SERVICE_PAGE.description}
-      structuredData={buildServiceSchema(SERVICE_PAGE)}
+      structuredData={RESTAURANT_BRANDING_GRAPH}
     >
       <LongformHero
         eyebrow="Restaurant branding"
@@ -106,6 +106,26 @@ export default function AtlaRestaurantBrandingAustin() {
         </LongformParagraph>
       </LongformSection>
 
+      <LongformSection title="Hiring a restaurant branding agency: what the work covers">
+        <LongformParagraph>
+          <strong>Strategy before the logo.</strong> A restaurant brand starts with a decision about who the room is for
+          and how it should feel, and every later choice answers to that decision.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>An identity that reaches the guest.</strong> The system has to work on the menu, the sign outside, the
+          cards, the packaging and the first website, so the place reads as one restaurant wherever someone meets it.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>A clear place inside a larger property.</strong> When a dining concept opens inside a resort or next to
+          an established name, the brand has to belong to that family and still be recognized on its own.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>Where we work.</strong> We are a restaurant branding agency based in Austin, and the two restaurants on
+          this page are in San José del Cabo and San Luis Potosí. Hotels and resorts are covered on our hospitality
+          branding page.
+        </LongformParagraph>
+      </LongformSection>
+
       <LongformSection title="Questions about the restaurants">
         {FAQ_ITEMS.map((item) => (
           <LongformFaqItem key={item.question}>
@@ -137,6 +157,10 @@ export default function AtlaRestaurantBrandingAustin() {
           , and the cafés are on{" "}
           <a href="/coffee-shop-branding" className="longform-link">
             coffee shop branding
+          </a>
+          . Packaged food and drink brands sold on a shelf are on{" "}
+          <a href="/cpg-branding" className="longform-link">
+            CPG branding
           </a>
           .
         </LongformParagraph>

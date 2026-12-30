@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link } from "wouter";
 import { PageShell } from "@/components/site/PageShell";
 import { useSiteProjects } from "@/components/site/siteProjects";
@@ -58,7 +59,29 @@ export default function About() {
               {copy.thesis.map((item) => (
                 <li key={item.title} className="how-step">
                   <h3 className="site-item-title how-step__title why-thesis__title">{item.title}</h3>
-                  <p className="how-step__body">{item.body}</p>
+                  <p className="how-step__body">
+                    {item.title === "Your next customer may not be a person." ? (
+                      <>
+                        Some assistants now compare and book for people. We build identities they can read too, including
+                        dedicated systems for{" "}
+                        <Link href="/ai-startup-branding" className="longform-link">
+                          AI startup branding
+                        </Link>
+                        .
+                      </>
+                    ) : item.title === "A brand has to survive its third agency." ? (
+                      <>
+                        We write the rules so your team, your next agency and your newest hire keep making the same
+                        brand. Engineering-led teams can see how we apply that system as a{" "}
+                        <Link href="/devtools-branding" className="longform-link">
+                          devtools branding agency
+                        </Link>
+                        .
+                      </>
+                    ) : (
+                      item.body
+                    )}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -74,7 +97,20 @@ export default function About() {
               {copy.how.map((step) => (
                 <li key={step.title} className="how-step">
                   <h3 className="site-item-title how-step__title">{step.title}</h3>
-                  <p className="how-step__body">{step.body}</p>
+                  <p className="how-step__body">
+                    {step.title === "Hand it over" ? (
+                      <>
+                        Guidelines your team can use without us. And we stay on if you want us to. For software
+                        companies, that handoff is described on our{" "}
+                        <Link href="/saas-branding" className="longform-link">
+                          SaaS branding
+                        </Link>{" "}
+                        page.
+                      </>
+                    ) : (
+                      step.body
+                    )}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -90,15 +126,26 @@ export default function About() {
               {copy.proof.map((line) => {
                 const slug = proofSlug(line, slugs);
                 return (
-                  <li key={line}>
-                    {slug ? (
-                      <Link href={`/projects/${slug}`} className="why-proof__link">
-                        {line}
-                      </Link>
-                    ) : (
-                      line
-                    )}
-                  </li>
+                  <Fragment key={line}>
+                    <li>
+                      {slug ? (
+                        <Link href={`/projects/${slug}`} className="why-proof__link">
+                          {line}
+                        </Link>
+                      ) : (
+                        line
+                      )}
+                    </li>
+                    {line.includes("Acre's restaurant") ? (
+                      <li>
+                        Restaurant projects, including the dining concept created for Acre, are on our{" "}
+                        <Link href="/restaurant-branding-austin" className="longform-link">
+                          restaurant branding
+                        </Link>{" "}
+                        page.
+                      </li>
+                    ) : null}
+                  </Fragment>
                 );
               })}
             </ul>
@@ -128,7 +175,11 @@ export default function About() {
                     {item.title === "Full build" ? (
                       <>
                         {" "}
-                        For founders getting ready to ship, see our{" "}
+                        For consumer products sold on shelves, see our{" "}
+                        <Link href="/cpg-branding" className="longform-link">
+                          CPG branding and packaging
+                        </Link>
+                        . For founders getting ready to ship, see our{" "}
                         <Link href="/startup-branding" className="longform-link">
                           startup branding before launch
                         </Link>

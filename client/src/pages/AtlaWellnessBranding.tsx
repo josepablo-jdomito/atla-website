@@ -39,6 +39,11 @@ export default function AtlaWellnessBranding() {
         <LongformSubTitle>Strategy for categories that run on trust</LongformSubTitle>
         <LongformParagraph>
           Positioning that sets the brand apart without overclaiming. Messaging that lands and stays inside compliance.
+          For digital health software teams working under clinical and regulatory review, see how we work as a{" "}
+          <a href="/healthtech-branding" className="longform-link">
+            healthtech branding agency
+          </a>
+          .
         </LongformParagraph>
         <LongformSubTitle>Identity that is warm and credible</LongformSubTitle>
         <LongformParagraph>
@@ -51,7 +56,12 @@ export default function AtlaWellnessBranding() {
         </LongformParagraph>
         <LongformSubTitle>Packaging for supplements and DTC wellness</LongformSubTitle>
         <LongformParagraph>
-          Labels and retail packaging that make the ingredients clear and still carry the brand's personality.
+          Labels and retail packaging that make the ingredients clear and still carry the brand's personality. For
+          broader retail packaging and shelf systems, see our{" "}
+          <a href="/cpg-branding" className="longform-link">
+            CPG branding agency
+          </a>{" "}
+          page.
         </LongformParagraph>
       </LongformSection>
 

@@ -9,7 +9,7 @@ import {
   LongformSection,
   LongformSubTitle,
 } from "@/components/atla/AtlaLongformLayout";
-import { INDUSTRY_SERVICE_PAGES, buildServiceSchema } from "@/lib/serviceSchema";
+import { CPG_BRANDING_GRAPH, INDUSTRY_SERVICE_PAGES } from "@/lib/serviceSchema";
 
 const SERVICE_PAGE = INDUSTRY_SERVICE_PAGES.cpg;
 const FAQ_ITEMS = SERVICE_PAGE.faqItems;
@@ -129,7 +129,7 @@ export default function AtlaCpgBranding() {
       pathname="/cpg-branding"
       title="CPG Branding Agency for Packaging and Identity"
       description="Atla is a CPG branding agency for product brands: strategy, identity and packaging for Ando, Bovi Health, Oxylife and Tequila Unido."
-      structuredData={buildServiceSchema(SERVICE_PAGE)}
+      structuredData={CPG_BRANDING_GRAPH}
     >
       <LongformHero
         eyebrow="CPG branding"
@@ -264,6 +264,29 @@ export default function AtlaCpgBranding() {
         </LongformParagraph>
       </LongformSection>
 
+      <LongformSection title="What to send a CPG branding agency before the first conversation">
+        <LongformParagraph>
+          <strong>The product and where it sells.</strong> Format, pack size, and whether it sells in stores, on a
+          marketplace, on its own product page or in all three.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>The manufacturer constraints.</strong> Substrate, print method and dieline, if they already exist. On
+          Ando, we designed the artwork on the supplier's dieline.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>The range today and the range planned.</strong> One product or several expressions. Tequila Unido needed
+          a label for each of four expressions, from Blanco to Extra Añejo.
+        </LongformParagraph>
+        <LongformParagraph>
+          <strong>What has to stay.</strong> An existing symbol, bottle or label that customers already recognize, as with
+          Tequila Unido, or a name that is still open, as with Oxylife.
+        </LongformParagraph>
+        <LongformParagraph>
+          With that, the first conversation can start with positioning and packaging decisions instead of discovery
+          questions.
+        </LongformParagraph>
+      </LongformSection>
+
       <LongformSection title="Questions CPG teams ask">
         {FAQ_ITEMS.map((item) => (
           <LongformFaqItem key={item.question}>
@@ -291,7 +314,11 @@ export default function AtlaCpgBranding() {
           <a href="/wellness-branding" className="longform-link">
             wellness branding
           </a>
-          .
+          . For dining rooms and restaurant identities, see our{" "}
+          <a href="/restaurant-branding-austin" className="longform-link">
+            restaurant branding agency
+          </a>{" "}
+          page.
         </LongformParagraph>
       </LongformSection>
 
