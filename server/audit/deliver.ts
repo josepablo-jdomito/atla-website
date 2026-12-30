@@ -6,7 +6,7 @@ import { deliverNoteToAttio, sendStudioEmail } from "../brief/deliver.ts";
  * Where a free audit request goes: the same two steps as the brand check (server/brandCheck/deliver.ts).
  * Attio: a note "Free audit: <brand>" on the sender's Person. Resend: a plain-text email to the
  * studio. Both carry the week's slot, so JP sees at once whether the request is in this week's
- * five or queued for the next. Each throws on failure, naming only statuses and missing config.
+ * five or queued for the next. Notion, optional (./notion.ts): the project and its date in Free Audits. Each throws on failure, naming only statuses and missing config.
  */
 
 /**
@@ -31,6 +31,9 @@ export function formatAuditSummary(request: AuditRequest, slot: AuditSlot): stri
     `Name: ${singleLine(request.name)}`,
     `Email: ${singleLine(request.email)}`,
     `Website or Instagram: ${singleLine(request.site)}`,
+    // Only when given: a request without them reads exactly as before.
+    ...(singleLine(request.project ?? "") ? [`Project: ${singleLine(request.project)}`] : []),
+    ...(request.neededBy ? [`Needed by: ${request.neededBy}`] : []),
     `Source: ${singleLine(request.source ?? "") || "direct"}`,
     slotLine(slot),
   ].join("\n");

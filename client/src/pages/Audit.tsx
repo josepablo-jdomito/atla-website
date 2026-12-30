@@ -1,6 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
-import type { AuditStatus, AuditWeek } from "@shared/audit";
+import {
+  AUDIT_TIMINGS,
+  MAX_AUDIT_PROJECT,
+  type AuditStatus,
+  type AuditWeek,
+} from "@shared/audit";
 import { formatMetaTitle } from "@shared/siteSeo";
 import { PageShell } from "@/components/site/PageShell";
 import { SeoHead, useNoindex } from "@/components/seo/SeoHead";
@@ -356,6 +361,41 @@ export default function Audit() {
                         />
                       </div>
                     ))}
+                    <div className="brief-field" data-field="project">
+                      <label
+                        htmlFor={`${baseId}-plain-project`}
+                        className="brief-field__label"
+                      >
+                        {copy.projectFields.project}{" "}
+                        {copy.projectFields.optional}
+                      </label>
+                      <input
+                        id={`${baseId}-plain-project`}
+                        className="brief-input"
+                        type="text"
+                        name="project"
+                        maxLength={MAX_AUDIT_PROJECT}
+                      />
+                    </div>
+                    <div className="brief-field" data-field="neededBy">
+                      <label
+                        htmlFor={`${baseId}-plain-neededBy`}
+                        className="brief-field__label"
+                      >
+                        {copy.projectFields.neededBy}{" "}
+                        {copy.projectFields.optional}
+                      </label>
+                      <select
+                        id={`${baseId}-plain-neededBy`}
+                        className="brief-input"
+                        name="neededBy"
+                      >
+                        <option value=""></option>
+                        {AUDIT_TIMINGS.map((timing) => (
+                          <option key={timing}>{timing}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                   <button type="submit" className="audit-submit">
                     {copy.cta}

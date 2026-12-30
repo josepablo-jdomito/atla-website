@@ -1,10 +1,13 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   AUDIT_ANSWER_KEYS,
+  AUDIT_TIMINGS,
   MAX_AUDIT_FEEDBACK,
+  MAX_AUDIT_PROJECT,
   auditSchema,
   type AuditAnswerKey,
   type AuditDraft,
+  type AuditTiming,
   type AuditWeek,
 } from "@shared/audit";
 import {
@@ -27,7 +30,8 @@ import {
  * phone (JP, 2026-11-07: "quiero que el form imite y funcione como el de aquí"): a page per step, a
  * big title and one line, every field a labelled box, every choice a pill that fills in when picked,
  * the one button fixed at the bottom right with the save state beside it, "close" and "back" as
- * words at the top. Screen one is the request (the brand, the name, the email, Send); screens two
+ * words at the top. Screen one is the request (the brand, the name, the email, then two optional
+ * answers: the project and by when, KB-969; Send); screens two
  * and three hold the four questions, two per screen, and post the answers so far after each
  * (final:false) and the closing one at the end, on exit or when the tab hides (final:true). The page
  * owns the open state and learns of the send through `onSent`.
@@ -118,6 +122,9 @@ export function AuditFlow({
     email: "",
     site: "",
   });
+  // Optional, so they never hold the send back and carry no error.
+  const [project, setProject] = useState("");
+  const [neededBy, setNeededBy] = useState<AuditTiming | "">("");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   // The live check of the site field: what was checked and what came back.
   const [siteCheck, setSiteCheck] = useState<{
@@ -266,6 +273,8 @@ export function AuditFlow({
     if (!check()) return;
     const parsed = auditSchema.safeParse({
       ...draft,
+      project,
+      neededBy,
       source: readAuditAttribution(),
     });
     if (!parsed.success) return;
@@ -603,6 +612,53 @@ export function AuditFlow({
                   ) : null}
                 </div>
               ))}
+              <div className="audit-quiz__field" data-field="project">
+                <label
+                  htmlFor={`${baseId}-project`}
+                  className="audit-quiz__label"
+                >
+                  {copy.projectFields.project} {copy.projectFields.optional}
+                </label>
+                <input
+                  id={`${baseId}-project`}
+                  className="audit-quiz__box"
+                  type="text"
+                  name="project"
+                  placeholder={copy.projectFields.projectPlaceholder}
+                  autoComplete="off"
+                  maxLength={MAX_AUDIT_PROJECT}
+                  value={project}
+                  onFocus={onFieldFocus}
+                  onChange={(event) => setProject(event.target.value)}
+                  readOnly={phase === "sending"}
+                />
+              </div>
+              <div className="audit-quiz__field" data-field="neededBy">
+                <p className="audit-quiz__label" id={`${baseId}-neededBy`}>
+                  {copy.projectFields.neededBy} {copy.projectFields.optional}
+                </p>
+                <div
+                  className="audit-quiz__pills"
+                  role="group"
+                  aria-labelledby={`${baseId}-neededBy`}
+                >
+                  {AUDIT_TIMINGS.map((timing) => (
+                    <button
+                      key={timing}
+                      type="button"
+                      className="audit-quiz__pill"
+                      aria-pressed={neededBy === timing}
+                      onClick={() => {
+                        if (phase === "sending") return;
+                        onFieldFocus();
+                        setNeededBy(neededBy === timing ? "" : timing);
+                      }}
+                    >
+                      {timing}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
             <div className="brief-hp" hidden>
               <label htmlFor={`${baseId}-gotcha`}>Leave this empty</label>

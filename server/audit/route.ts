@@ -22,6 +22,7 @@ import { clientIp, foreignPostSource } from "../contact.ts";
 import { hashIp, rateLimit } from "../limits/guards.ts";
 import { decrement, deleteKey, getCount, getValue, incrWithExpiry, setValue } from "../limits/store.ts";
 import { deliverAuditFeedbackToAttio, deliverAuditToAttio, sendAuditEmail, type AuditSlot } from "./deliver.ts";
+import { deliverAuditToNotion } from "./notion.ts";
 
 /**
  * The free brand audit (/audit, JP 2026-11-07). Same rules as the brand check (server/brandCheck/route.ts)
@@ -43,7 +44,9 @@ import { deliverAuditFeedbackToAttio, deliverAuditToAttio, sendAuditEmail, type 
  *   queue (P0-1). Attio and the email are independent: when one fails the visitor still gets ok; when
  *   both fail they get 502, the slot is given back and the submissionId stays unspent so a resend
  *   delivers. A failed delivery logs a generated reference id, the failed steps and the email's
- *   domain, never what the visitor wrote. Request bodies stay out of the request log (server/apiLog.ts).
+ *   domain, never what the visitor wrote. The project and its date, when given, also go to the Free
+ *   Audits base in Notion (./notion.ts): best effort, a failure is logged and changes nothing for the
+ *   visitor, and Notion alone never counts as delivered. Request bodies stay out of the request log (server/apiLog.ts).
  *
  * POST /api/audit/form (application/x-www-form-urlencoded)
  *   The same form submitted before hydration or without JavaScript: the fields never travel in a
@@ -93,6 +96,8 @@ export type AuditDeps = {
   getValue: (key: string) => Promise<string | null>;
   deliverToAttio: (request: AuditRequest, slot: AuditSlot) => Promise<void>;
   sendEmail: (request: AuditRequest, slot: AuditSlot) => Promise<void>;
+  /** Best effort: never decides what the visitor is told. */
+  deliverToNotion: (request: AuditRequest, now: Date) => Promise<void>;
   deliverFeedback: (feedback: AuditFeedback) => Promise<void>;
   now: () => Date;
   adminKey: () => string;
@@ -109,6 +114,7 @@ const defaultDeps: AuditDeps = {
   getValue,
   deliverToAttio: deliverAuditToAttio,
   sendEmail: sendAuditEmail,
+  deliverToNotion: deliverAuditToNotion,
   deliverFeedback: deliverAuditFeedbackToAttio,
   now: () => new Date(),
   adminKey: () => process.env.AUDIT_ADMIN_KEY || "",
@@ -221,7 +227,13 @@ async function handleAudit(deps: AuditDeps, ip: string, raw: unknown): Promise<O
     ["Attio", deps.deliverToAttio],
     ["email", deps.sendEmail],
   ] as const;
-  const results = await Promise.allSettled(steps.map(([, deliver]) => deliver(request, slot)));
+  const [results] = await Promise.all([
+    Promise.allSettled(steps.map(([, deliver]) => deliver(request, slot))),
+    // Beside the two steps, never one of them: its failure is one log line.
+    deps.deliverToNotion(request, now).catch((err) => {
+      console.error(`[audit] Notion failed: ${err instanceof Error ? err.message.replace(/\s+/g, " ").slice(0, 160) : "unknown error"}`);
+    }),
+  ]);
   // Step names and our own error messages (statuses, missing config) only: never the request.
   const failures = results.flatMap((result, i) => {
     if (result.status === "fulfilled") return [];
@@ -347,7 +359,7 @@ export function registerAuditRoutes(app: Express, deps: AuditDeps = defaultDeps)
     const form = (req.body ?? {}) as Record<string, unknown>;
     const field = (name: string) => (typeof form[name] === "string" ? (form[name] as string) : "");
     const raw = {
-      request: { site: field("site"), name: field("name"), email: field("email"), source: "direct" },
+      request: { site: field("site"), name: field("name"), email: field("email"), source: "direct", project: field("project"), neededBy: field("neededBy") },
       submissionId: field("submissionId") || randomUUID(),
       [HONEYPOT_FIELD]: field(HONEYPOT_FIELD),
     };
