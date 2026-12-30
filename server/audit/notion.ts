@@ -13,7 +13,8 @@ import { singleLine } from "../contact.ts";
 
 const NOTION_URL = "https://api.notion.com/v1";
 const NOTION_VERSION = "2025-09-03";
-const NOTION_TIMEOUT_MS = 8_000;
+/** Two calls at most, so together they wait no longer than one Attio or Resend call (8 s). */
+const NOTION_TIMEOUT_MS = 4_000;
 
 /** The two properties the base needs before this is switched on: "Project" (text) and "Needed by" (select). */
 export const NOTION_PROJECT = "Project";
