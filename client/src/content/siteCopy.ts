@@ -441,7 +441,7 @@ export const siteCopy = {
     heroArt: { src: "/audit/landing/hero.webp", clip: "/audit/landing/hero", alt: "José Pablo as a drawn inspector, his face magnified through a magnifying glass bigger than himself", width: 640, height: 853 },
     howTitle: "How it works",
     steps: [
-      { src: "/audit/landing/step-1.webp", clip: "/audit/landing/step-1", alt: "A bottle with little legs climbing into an envelope", line: "You send me your website or your Instagram, nothing else." },
+      { src: "/audit/landing/step-1.webp", clip: "/audit/landing/step-1", alt: "A bottle with little legs climbing into an envelope", line: "You send me your website or your Instagram. If something is coming up, tell me what and by when." },
       { src: "/audit/landing/step-2.webp", clip: "/audit/landing/step-2", alt: "A man holding a magnifying glass bigger than himself up to the bottle", line: "I look at it the way a customer does and write what I'd change first." },
       { src: "/audit/landing/step-3.webp", clip: "/audit/landing/step-3", alt: "The bottle walking off with its audit sheet under its arm while the man waves goodbye", line: "You get the audit by email, sometimes with a small fix mocked up." },
     ],
@@ -518,6 +518,13 @@ export const siteCopy = {
     formTitle: "Where does your brand live?",
     fit: "Any brand that's live works: a shop, a restaurant, a product, an app. If you look at it and say, hey, something is off, send it.",
     fields: { site: "Website or Instagram", name: "Name", email: "Email" },
+    // Two optional answers on the request screen (KB-969): the project and its date, as they reach Attio and Notion.
+    projectFields: {
+      project: "What are you launching or changing?",
+      projectPlaceholder: "A new location, a product, a rebrand",
+      neededBy: "By when?",
+      optional: "(optional)",
+    },
     // Under the button: the private promise (JP, 2026-11-07), the no-catch line, the no-effort line.
     assurances: [
       "The audit is only for you. I don't post it, and your brand doesn't end up in a reel.",

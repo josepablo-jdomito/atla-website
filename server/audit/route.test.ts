@@ -50,6 +50,7 @@ async function start(overrides: Partial<AuditDeps> = {}) {
     decrement: store.decr,
     deliverToAttio: vi.fn(async () => {}),
     sendEmail: vi.fn(async () => {}),
+    deliverToNotion: vi.fn(async () => {}),
     deliverFeedback: vi.fn(async () => {}),
     setValue: store.set,
     getValue: store.getValue,
@@ -60,6 +61,7 @@ async function start(overrides: Partial<AuditDeps> = {}) {
   };
   const app = express();
   app.use(express.json());
+  app.use(express.urlencoded({ extended: false }));
   registerAuditRoutes(app, deps);
   server = app.listen(0);
   await new Promise<void>((resolve) => server!.once("listening", () => resolve()));
@@ -237,6 +239,52 @@ describe("POST /api/audit", () => {
     expect(await second.store.getValue(`auditfb:${id(2)}`)).toBeNull();
   });
 
+  it("carries the project and its date to every delivery, and takes a request without them as before", async () => {
+    const { post, deps } = await start();
+    const project = { project: "  A second restaurant  ", neededBy: "1 to 3 months" };
+    expect((await post({ request: { ...REQUEST, ...project }, submissionId: id(1) })).status).toBe(200);
+    const asked = expect.objectContaining({ project: "A second restaurant", neededBy: "1 to 3 months" });
+    expect(deps.deliverToAttio).toHaveBeenLastCalledWith(asked, expect.anything());
+    expect(deps.sendEmail).toHaveBeenLastCalledWith(asked, expect.anything());
+    expect(deps.deliverToNotion).toHaveBeenLastCalledWith(asked, NOW);
+    expect((await post({ request: REQUEST, submissionId: id(2) })).status).toBe(200);
+    expect(deps.deliverToAttio).toHaveBeenLastCalledWith(expect.objectContaining({ project: "", neededBy: "" }), expect.anything());
+  });
+
+  it("never loses a request to an unreadable project or date", async () => {
+    const { post, deps } = await start();
+    expect((await post({ request: { ...REQUEST, project: "x".repeat(900), neededBy: "yesterday" }, submissionId: id(1) })).status).toBe(200);
+    expect(deps.deliverToAttio).toHaveBeenLastCalledWith(expect.objectContaining({ project: "x".repeat(300), neededBy: "" }), expect.anything());
+    expect((await post({ request: { ...REQUEST, project: 7, neededBy: null }, submissionId: id(2) })).status).toBe(200);
+    expect(deps.deliverToAttio).toHaveBeenLastCalledWith(expect.objectContaining({ project: "", neededBy: "" }), expect.anything());
+  });
+
+  it("takes both answers from the plain form too", async () => {
+    const { port, deps } = await start();
+    const res = await fetch(`http://127.0.0.1:${port}/api/audit/form`, {
+      method: "POST",
+      redirect: "manual",
+      headers: { origin: `http://127.0.0.1:${port}` },
+      body: new URLSearchParams({ ...REQUEST, project: "A rebrand", neededBy: "Later" }),
+    });
+    expect(res.headers.get("location")).toBe("/audit?sent=open#send");
+    expect(deps.deliverToAttio).toHaveBeenLastCalledWith(expect.objectContaining({ project: "A rebrand", neededBy: "Later" }), expect.anything());
+  });
+
+  it("keeps ok when Notion fails, and still answers 502 when only Notion works", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const down = vi.fn(async () => {
+      throw new Error("query answered 500");
+    });
+    const first = await start({ deliverToNotion: down });
+    expect((await first.post({ request: REQUEST, submissionId: id(1) })).json).toEqual({ ok: true, week: "open", repeat: false });
+    expect(error.mock.calls.flat().join(" ")).toContain("Notion failed: query answered 500");
+    await new Promise<void>((resolve) => server!.close(() => resolve()));
+    server = undefined;
+    const second = await start({ deliverToAttio: down, sendEmail: down });
+    expect((await second.post({ request: REQUEST, submissionId: id(2) })).status).toBe(502);
+  });
+
   it("answers 429 when the address is over its limit", async () => {
     const { post, deps } = await start({ rateLimit: vi.fn(async () => false) });
     expect((await post({ request: REQUEST, submissionId: id(1) })).status).toBe(429);
@@ -318,6 +366,9 @@ describe("the note and the email", () => {
     expect(open).toContain("Week 2026-W45: request 2 of 5, in this week's five");
     const full = formatAuditSummary(REQUEST as any, { week: "2026-W45", count: 1, full: true, repeat: null });
     expect(full).toContain("queued as request 1 of next week");
+    expect(open).not.toMatch(/Project|Needed by/);
+    const asked = formatAuditSummary({ ...REQUEST, project: "A second\nrestaurant", neededBy: "1 to 3 months" } as any, { week: "2026-W45", count: 2, full: false, repeat: null });
+    expect(asked).toContain("Website or Instagram: casamar.example\nProject: A second restaurant\nNeeded by: 1 to 3 months\nSource: direct");
     expect(formatAuditSummary(REQUEST as any, { week: "2026-W45", count: 3, full: false, repeat: "brand" })).toContain("this brand already asked this week");
   });
 });

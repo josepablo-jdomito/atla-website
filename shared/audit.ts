@@ -22,6 +22,13 @@ const siteOrHandle = z
     message: "site",
   });
 
+/** How long the optional project line may be; the field stops there and the server cuts anything longer. */
+export const MAX_AUDIT_PROJECT = 300;
+
+/** The answers to "By when?" as the visitor sees them, and as the Attio note and Notion store them. */
+export const AUDIT_TIMINGS = ["Within a month", "1 to 3 months", "3 to 6 months", "Later", "No date yet"] as const;
+export type AuditTiming = (typeof AUDIT_TIMINGS)[number];
+
 export const auditSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(200),
@@ -34,6 +41,16 @@ export const auditSchema = z.object({
     .regex(/^(direct|(utm_(source|medium|campaign|content)=[\w.-]{1,60}|referrer=[a-z0-9.-]{1,80})(, (utm_(source|medium|campaign|content)=[\w.-]{1,60}|referrer=[a-z0-9.-]{1,80}))*)$/)
     .optional()
     .default("direct"),
+  /**
+   * What the brand has to launch or change, and by when (KB-969). Both optional, and neither can cost a
+   * request: a missing or unreadable value becomes "", a long one is cut.
+   */
+  project: z
+    .string()
+    .trim()
+    .transform((value) => value.slice(0, MAX_AUDIT_PROJECT))
+    .catch(""),
+  neededBy: z.enum(["", ...AUDIT_TIMINGS]).catch(""),
 });
 
 export const MAX_AUDIT_FEEDBACK = 600;
