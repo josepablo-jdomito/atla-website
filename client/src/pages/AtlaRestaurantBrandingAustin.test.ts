@@ -79,6 +79,7 @@ describe("/restaurant-branding-austin", () => {
       "What was ready for the sign",
       "Casual on Tuesday, formal on Saturday",
       "Hiring a restaurant branding agency: what the work covers",
+      "Comparing restaurant branding agencies",
       "Questions about the restaurants",
       "Working from Austin",
       "Tell us about the restaurant",

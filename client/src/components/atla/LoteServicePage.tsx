@@ -19,7 +19,8 @@ type Inline =
 type Block =
   | { type: "h1" | "h2" | "h3"; text: string }
   | { type: "p"; inlines: Inline[] }
-  | { type: "list"; items: Inline[][] };
+  | { type: "list"; items: Inline[][] }
+  | { type: "table"; headers: Inline[][]; rows: Inline[][][] };
 
 function parseInline(source: string): Inline[] {
   const nodes: Inline[] = [];
@@ -63,6 +64,15 @@ function parseInline(source: string): Inline[] {
   return nodes;
 }
 
+function splitTableRow(line: string): string[] {
+  const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return trimmed.split("|").map((cell) => cell.trim());
+}
+
+function isTableSeparator(cells: string[]): boolean {
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
 function parseBlocks(copy: string): Block[] {
   const lines = copy.replace(/\r\n/g, "\n").split("\n");
   const blocks: Block[] = [];
@@ -98,12 +108,28 @@ function parseBlocks(copy: string): Block[] {
       blocks.push({ type: "list", items });
       continue;
     }
+    if (line.startsWith("|")) {
+      const tableLines: string[] = [];
+      while (index < lines.length && lines[index].trim().startsWith("|")) {
+        tableLines.push(lines[index].trim());
+        index += 1;
+      }
+      const parsed = tableLines.map(splitTableRow);
+      const headers = parsed[0] ?? [];
+      const body = parsed.slice(1).filter((cells) => !isTableSeparator(cells));
+      blocks.push({
+        type: "table",
+        headers: headers.map((cell) => parseInline(cell)),
+        rows: body.map((row) => row.map((cell) => parseInline(cell))),
+      });
+      continue;
+    }
 
     const paragraph = [line];
     index += 1;
     while (index < lines.length) {
       const next = lines[index].trim();
-      if (!next || next.startsWith("#") || next.startsWith("- ")) break;
+      if (!next || next.startsWith("#") || next.startsWith("- ") || next.startsWith("|")) break;
       paragraph.push(next);
       index += 1;
     }
@@ -159,6 +185,34 @@ function renderBlock(block: Block, pagePath: string, key: string): ReactNode {
     );
   }
   if (block.type === "h3") return <LongformSubTitle key={key}>{block.text}</LongformSubTitle>;
+  if (block.type === "table") {
+    return (
+      <div key={key} className="longform-table-wrap">
+        <table className="longform-table">
+          <thead>
+            <tr>
+              {block.headers.map((header, headerIndex) => (
+                <th key={headerIndex} scope="col">
+                  <RenderInline nodes={header} pagePath={pagePath} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {row.map((cell, cellIndex) => (
+                  <td key={cellIndex}>
+                    <RenderInline nodes={cell} pagePath={pagePath} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
   if (block.type === "p") {
     const link = linkOnly(block);
     if (link && loteHrefAllowed(pagePath, link.href)) {

@@ -126,6 +126,57 @@ export default function AtlaRestaurantBrandingAustin() {
         </LongformParagraph>
       </LongformSection>
 
+      <LongformSection title="Comparing restaurant branding agencies">
+        <LongformParagraph>
+          We made this table, and Atla is one of its rows, so it is a starting point and not a ranking. Each row only
+          uses what that agency shows on its own website.
+        </LongformParagraph>
+        <div className="longform-table-wrap">
+          <table className="longform-table">
+            <thead>
+              <tr>
+                <th scope="col">Agency</th>
+                <th scope="col">Restaurant work it names</th>
+                <th scope="col">What it lists doing</th>
+                <th scope="col">Based in</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Atla</td>
+                <td>
+                  <a href="/projects/rustico" className="longform-link">Rústico</a> at Acre, San José del Cabo; <a href="/projects/tigretigre" className="longform-link">TigreTigre</a>, San Luis Potosí
+                </td>
+                <td>Strategy, identity system and brand book, menu, packaging and the first website</td>
+                <td>Austin, Texas</td>
+              </tr>
+              <tr>
+                <td>Mucca</td>
+                <td>Frenchette, Sant Ambroeus, Skirt Steak, Saraghina Caffè</td>
+                <td>Branding and design for food and drink</td>
+                <td>New York</td>
+              </tr>
+              <tr>
+                <td>Pentagram</td>
+                <td>Shake Shack</td>
+                <td>Brand identity, packaging and environmental graphics</td>
+                <td>Partners in New York, London and Austin</td>
+              </tr>
+              <tr>
+                <td>JKR</td>
+                <td>Burger King</td>
+                <td>Rebrand</td>
+                <td>New York and London</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <LongformParagraph>
+          On a first call, ask to see a menu and a sign each studio designed, in use, and who on its team would work on
+          your restaurant.
+        </LongformParagraph>
+      </LongformSection>
+
       <LongformSection title="Questions about the restaurants">
         {FAQ_ITEMS.map((item) => (
           <LongformFaqItem key={item.question}>
