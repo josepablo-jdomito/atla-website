@@ -145,8 +145,7 @@ export default function AtlaRestaurantBrandingAustin() {
               <tr>
                 <td>Atla</td>
                 <td>
-                  <a href="/projects/rustico" className="longform-link">Rústico</a> at Acre, San José del Cabo;{" "}
-                  <a href="/projects/tigretigre" className="longform-link">TigreTigre</a>, San Luis Potosí
+                  <a href="/projects/rustico" className="longform-link">Rústico</a> at Acre, San José del Cabo; <a href="/projects/tigretigre" className="longform-link">TigreTigre</a>, San Luis Potosí
                 </td>
                 <td>Strategy, identity system and brand book, menu, packaging and the first website</td>
                 <td>Austin, Texas</td>
